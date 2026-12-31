@@ -1,5 +1,5 @@
 # Android uygulamasını derler ve sınar. "android-v" ile başlayan bir etiket gönderilince (örnek: android-v0.1.0)
-# ayrıca APK'yı yayın anahtarıyla imzalar ve o etiketin sürümünü açar. Windows'un kendi dosyası vardır.
+# ayrıca APK'yı yayın anahtarıyla imzalar ve o etiketin sürümüne ekler (sürüm yoksa açar, notu boşsa doldurur). Windows'un kendi dosyası vardır.
 # Yayın için gerekli Secrets: ANDROID_KEYSTORE_BASE64, ANDROID_SIGNING_PASSWORD (Android/IMZA_ANAHTARI.bat ile).
 name: Android
 
@@ -95,9 +95,17 @@ jobs:
           sha256sum "$APK" > "$APK.sha256"
           printf '\nSigning certificate SHA-256: `%s`\n' "$ozet" >> "$RUNNER_TEMP/notlar.md"
 
-      - name: Sürümü aç
+      - name: Sürüme ekle, yoksa aç
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" "$APK" "$APK.sha256" --verify-tag \
-            --title "PatchCheck Android ${GITHUB_REF_NAME#android-v}" --notes-file "$RUNNER_TEMP/notlar.md"
+          # Etiket GitHub sayfasından oluşturulduysa sürüm zaten vardır
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "$APK" "$APK.sha256" --clobber
+            if [ -z "$(gh release view "$GITHUB_REF_NAME" --json body --jq .body)" ]; then
+              gh release edit "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notlar.md"
+            fi
+          else
+            gh release create "$GITHUB_REF_NAME" "$APK" "$APK.sha256" --verify-tag \
+              --title "PatchCheck Android ${GITHUB_REF_NAME#android-v}" --notes-file "$RUNNER_TEMP/notlar.md"
+          fi

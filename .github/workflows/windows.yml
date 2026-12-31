@@ -1,5 +1,5 @@
 # Windows uygulamasını derler ve sınar. "windows-v" ile başlayan bir etiket oluşunca (örnek: windows-v0.3.3)
-# ayrıca zip ve SHA-256 dosyasını o etiketin sürümüne ekler. Android'in kendi dosyası vardır.
+# ayrıca zip ve SHA-256 dosyasını o etiketin sürümüne ekler (sürüm yoksa açar, notu boşsa doldurur). Android'in kendi dosyası vardır.
 name: Windows
 
 on:
@@ -18,9 +18,9 @@ jobs:
   windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '10.0.x'
 
@@ -49,17 +49,30 @@ jobs:
           "$ozet  $zip" | Out-File -Encoding ascii "$zip.sha256"
           "ZIP=$zip" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: PatchCheck-Windows
           path: |
             ${{ env.ZIP }}
             ${{ env.ZIP }}.sha256
 
-      - name: Sürüme ekle
+      - name: Sürüme ekle, yoksa aç
         if: github.ref_type == 'tag'
-        uses: softprops/action-gh-release@v2
-        with:
-          files: |
-            ${{ env.ZIP }}
-            ${{ env.ZIP }}.sha256
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # "## 0.3.3 - 2026-12-31" başlığından sonraki başlığa kadar
+          surum=${GITHUB_REF_NAME#windows-v}
+          awk -v s="$surum" '/^## / {al = ($2 == s); next} al' Windows/CHANGELOG.md > notlar.md
+          if [ ! -s notlar.md ]; then echo "Windows/CHANGELOG.md'de $surum bölümü yok"; exit 1; fi
+          # Etiket GitHub sayfasından oluşturulduysa sürüm zaten vardır
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "$ZIP" "$ZIP.sha256" --clobber
+            if [ -z "$(gh release view "$GITHUB_REF_NAME" --json body --jq .body)" ]; then
+              gh release edit "$GITHUB_REF_NAME" --notes-file notlar.md
+            fi
+          else
+            gh release create "$GITHUB_REF_NAME" "$ZIP" "$ZIP.sha256" --verify-tag \
+              --title "PatchCheck Windows $surum" --notes-file notlar.md
+          fi
