@@ -1,0 +1,18 @@
+{
+  "ornekler": [
+    { "rom": "lineage-24.0-20261024-*-bramble-*.zip", "recovery": "OrangeFox-bramble-v2026.11.09-*.img", "beklenen": "Uyar" },
+    { "rom": "lineage-24.0-20261226-*-bramble-*.zip", "recovery": "OrangeFox-bramble-v2026.11.09-*.img", "beklenen": "YazmaModul" },
+    { "rom": "lineage-23.2-20261010-*-bramble-*.zip", "recovery": "OrangeFox-bramble-v2026.11.09-*.img", "beklenen": "YazmaDerleyici" },
+    { "rom": "lineage-23.2-20261026-*-tucana-*.zip", "recovery": "OrangeFox-tucana-v2026.11.09-*.img", "beklenen": "Uyar" },
+    { "rom": "lineage-24.0-20261029-*-gts7xlwifi-*.zip", "recovery": "OrangeFox-gts7xlwifi-v2026.11.09-*.img", "beklenen": "UyarYerTutucu" },
+    { "rom": "baikal17-mini.zip", "recovery": "OrangeFox-R12.0_5_Enjoy-Next-beryllium.zip", "beklenen": "UyarYerTutucu" },
+    { "rom": "lineage-22.2-20261110-*-jackpotlte.zip", "recovery": "OrangeFox-jackpotlte-v2026.11.09-*.img", "beklenen": "RomaBagliDegil" },
+    { "rom": "lineage-24.0-20261228-*-oriole-*.zip", "recovery": "oriole/vendor_boot.img", "beklenen": "Uyar" },
+    { "rom": "Project_Infinity-X-3.12-oriole-*.zip", "recovery": "oriole/vendor_boot.img", "beklenen": "YazmaSembol", "uyusmayan": 3 }
+  ],
+  "kesikPayload": "lineage-24.0-20261226-*-bramble-*.zip",
+  "imajlar": {
+    "rom": "lineage-24.0-20261226-*-bramble-*.zip",
+    "sha256": { "boot": "c42c5bc9ad169233", "vendor_boot": "cbc885d697a54074", "dtbo": "594fc432050a4b74" }
+  }
+}

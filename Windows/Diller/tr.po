@@ -1,0 +1,768 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PatchCheck\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: Arayuz/AnaPencere.cs:62
+msgid "Drop the ROM here: OTA zip, payload.bin or the ROM's boot.img."
+msgstr "ROM'u buraya bırakın: OTA zip'i, payload.bin ya da ROM'un boot.img dosyası."
+
+#: Arayuz/AnaPencere.cs:63
+msgid "Drop the recovery here: OrangeFox or TWRP zip, recovery.img, vendor_boot.img or a Samsung tar."
+msgstr "Recovery'yi buraya bırakın: OrangeFox ya da TWRP zip'i, recovery.img, vendor_boot.img ya da Samsung tar'ı."
+
+#: Arayuz/AnaPencere.cs:81
+msgid "Save the ROM's images..."
+msgstr "ROM'un imajlarını kaydet..."
+
+#: Arayuz/AnaPencere.cs:83
+msgid "Copy report"
+msgstr "Raporu kopyala"
+
+#: Arayuz/AnaPencere.cs:138
+msgid "&File"
+msgstr "&Dosya"
+
+#: Arayuz/AnaPencere.cs:139
+msgid "Choose &ROM..."
+msgstr "&ROM seç..."
+
+#: Arayuz/AnaPencere.cs:140
+msgid "Choose r&ecovery..."
+msgstr "R&ecovery seç..."
+
+#: Arayuz/AnaPencere.cs:141
+msgid "&Clear both"
+msgstr "İkisini de &kaldır"
+
+#: Arayuz/AnaPencere.cs:143
+msgid "E&xit"
+msgstr "&Çıkış"
+
+#: Arayuz/AnaPencere.cs:145
+msgid "&Settings"
+msgstr "&Ayarlar"
+
+#: Arayuz/AnaPencere.cs:146
+msgid "Language"
+msgstr "Dil"
+
+#: Arayuz/AnaPencere.cs:149
+msgid "Theme"
+msgstr "Tema"
+
+#: Arayuz/AnaPencere.cs:150
+msgid "Follow Windows"
+msgstr "Windows'u izle"
+
+#: Arayuz/AnaPencere.cs:150
+msgid "Light"
+msgstr "Açık"
+
+#: Arayuz/AnaPencere.cs:150
+msgid "Dark"
+msgstr "Koyu"
+
+#: Arayuz/AnaPencere.cs:155
+msgid "&About"
+msgstr "&Hakkında"
+
+#: Arayuz/AnaPencere.cs:166
+msgid "The change takes effect the next time the program starts."
+msgstr "Değişiklik, program bir sonraki açılışında geçerli olur."
+
+#: Arayuz/AnaPencere.cs:201
+msgid "Choose the ROM"
+msgstr "ROM'u seçin"
+
+#: Arayuz/AnaPencere.cs:201
+msgid "Choose the recovery"
+msgstr "Recovery'yi seçin"
+
+#: Arayuz/AnaPencere.cs:202
+msgid "ROM (zip, payload.bin, boot.img)"
+msgstr "ROM (zip, payload.bin, boot.img)"
+
+#: Arayuz/AnaPencere.cs:202
+msgid "Recovery (zip, img, tar)"
+msgstr "Recovery (zip, img, tar)"
+
+#: Arayuz/AnaPencere.cs:203
+msgid "All files"
+msgstr "Bütün dosyalar"
+
+#: Arayuz/AnaPencere.cs:224
+msgid "This is neither a ROM nor a recovery: no payload.bin, boot.img or recovery image was found in it."
+msgstr "Bu dosya ROM da recovery de değil: içinde payload.bin, boot.img ya da recovery imajı bulunamadı."
+
+#: Arayuz/AnaPencere.cs:246
+msgid "Both files are ROMs. Choose one ROM and one recovery."
+msgstr "İki dosya da ROM. Bir ROM, bir recovery seçin."
+
+#: Arayuz/AnaPencere.cs:246
+msgid "Both files are recoveries. Choose one ROM and one recovery."
+msgstr "İki dosya da recovery. Bir ROM, bir recovery seçin."
+
+#: Arayuz/AnaPencere.cs:251
+msgid "This file is a ROM, so it was put in the ROM box."
+msgstr "Bu dosya ROM olduğu için ROM kutusuna kondu."
+
+#: Arayuz/AnaPencere.cs:251
+msgid "This file is a recovery, so it was put in the recovery box."
+msgstr "Bu dosya recovery olduğu için recovery kutusuna kondu."
+
+#: Arayuz/AnaPencere.cs:257
+msgid "The ROM's boot image"
+msgstr "ROM'un boot imajı"
+
+#: Arayuz/AnaPencere.cs:258
+msgid "A recovery image"
+msgstr "Recovery imajı"
+
+#: Arayuz/AnaPencere.cs:262
+msgid "What is this file?"
+msgstr "Bu dosya nedir?"
+
+#: Arayuz/AnaPencere.cs:263
+msgid "Boot and recovery images have the same header, so they cannot be told apart from the content."
+msgstr "Boot ve recovery imajlarının başlığı aynıdır, bu yüzden içeriğinden ayırt edilemez."
+
+#: Arayuz/AnaPencere.cs:314
+msgid "Unexpected error: {0}"
+msgstr "Beklenmeyen hata: {0}"
+
+#: Arayuz/AnaPencere.cs:336
+msgid "No result: a file could not be read."
+msgstr "Sonuç yok: dosyalardan biri okunamadı."
+
+#: Arayuz/AnaPencere.cs:338
+#: Arayuz/AnaPencere.cs:363
+msgid "Reading..."
+msgstr "Okunuyor..."
+
+#: Arayuz/AnaPencere.cs:338
+msgid "Nothing is unpacked to disk."
+msgstr "Diske hiçbir şey açılmıyor."
+
+#: Arayuz/AnaPencere.cs:344
+msgid "Now choose the ROM you are going to install."
+msgstr "Şimdi kuracağınız ROM'u seçin."
+
+#: Arayuz/AnaPencere.cs:344
+msgid "This recovery depends on the ROM build, so it cannot be checked on its own."
+msgstr "Bu recovery ROM derlemesine bağlı olduğu için tek başına denetlenemez."
+
+#: Arayuz/AnaPencere.cs:346
+msgid "Now choose the recovery."
+msgstr "Şimdi recovery'yi seçin."
+
+#: Arayuz/AnaPencere.cs:348
+msgid "Does this recovery fit the ROM you are going to install?"
+msgstr "Bu recovery, kuracağınız ROM'a uyar mı?"
+
+#: Arayuz/AnaPencere.cs:348
+msgid "Choose both files, or drop them anywhere on this window. The program only reads the files; it does not write to the phone."
+msgstr "İki dosyayı da seçin ya da bu pencerenin herhangi bir yerine bırakın. Program dosyaları yalnızca okur, telefona hiçbir şey yazmaz."
+
+#: Arayuz/AnaPencere.cs:370
+msgid "security patch {0}"
+msgstr "güvenlik yaması {0}"
+
+#: Arayuz/AnaPencere.cs:382
+msgid "The report was copied to the clipboard."
+msgstr "Rapor panoya kopyalandı."
+
+#: Arayuz/AnaPencere.cs:386
+msgid "The clipboard is in use by another program. Try again."
+msgstr "Panoyu başka bir program kullanıyor. Yeniden deneyin."
+
+#: Arayuz/AnaPencere.cs:415
+msgid "Saved and verified: {0}"
+msgstr "Kaydedildi ve doğrulandı: {0}"
+
+#: Arayuz/AnaPencere.cs:416
+msgid "Not saved, because the file exists already: {0}"
+msgstr "Dosya zaten olduğu için kaydedilmedi: {0}"
+
+#: Arayuz/DosyaKutusu.cs:42
+msgid "Choose..."
+msgstr "Seç..."
+
+#: Arayuz/DosyaKutusu.cs:43
+msgid "Remove"
+msgstr "Kaldır"
+
+#: Arayuz/HakkindaForm.cs:22
+msgid "About PatchCheck"
+msgstr "PatchCheck hakkında"
+
+#: Arayuz/HakkindaForm.cs:42
+msgid "Checks whether a custom recovery fits the ROM you are going to install. It uses the rules of patch-check.ps1."
+msgstr "Özel recovery'nin kurulacak ROM'a uyup uymadığını denetler. patch-check.ps1 betiğinin kurallarını kullanır."
+
+#: Arayuz/HakkindaForm.cs:43
+msgid "Copyright (c) 2026 Gürsu Bilişim. Distributed under the Apache License 2.0."
+msgstr "Telif hakkı (c) 2026 Gürsu Bilişim. Apache License 2.0 ile dağıtılır."
+
+#: Arayuz/HakkindaForm.cs:46
+msgid "Close"
+msgstr "Kapat"
+
+#: Arayuz/SonucKarti.cs:35
+msgid "Result"
+msgstr "Sonuç"
+
+#: Arayuz/SonucKarti.cs:79
+msgid "Hide details"
+msgstr "Ayrıntıları gizle"
+
+#: Arayuz/SonucKarti.cs:79
+msgid "Show details"
+msgstr "Ayrıntıları göster"
+
+#: Arayuz/SonucKarti.cs:144
+msgid "different"
+msgstr "farklı"
+
+#: Arayuz/SonucKarti.cs:144
+msgid "same"
+msgstr "aynı"
+
+#: Arayuz/SonucKarti.cs:161
+msgid "Fits"
+msgstr "Uyar"
+
+#: Arayuz/SonucKarti.cs:161
+msgid "Caution"
+msgstr "Dikkat"
+
+#: Arayuz/SonucKarti.cs:161
+msgid "Do not flash"
+msgstr "Yazmayın"
+
+#: Cekirdek/CihazTablolari.cs:41
+msgid "{0} next to the program could not be read: {1}"
+msgstr "Programın yanındaki {0} okunamadı: {1}"
+
+#: Cekirdek/Dosya.cs:122
+msgid "This file is not a ROM package: it has neither payload.bin nor boot.img at its root."
+msgstr "Bu dosya ROM paketi değil: kökünde payload.bin de boot.img de yok."
+
+#: Cekirdek/Dosya.cs:149
+msgid "payload.bin has no boot partition."
+msgstr "payload.bin içinde boot bölümü yok."
+
+#: Cekirdek/Dosya.cs:160
+msgid "The payload manifest has no SHA-256 for {0}, so the image cannot be verified."
+msgstr "payload manifest'inde {0} için SHA-256 yok, bu yüzden imaj doğrulanamıyor."
+
+#: Cekirdek/Dosya.cs:163
+msgid "payload.bin is incomplete. Download the ROM again."
+msgstr "payload.bin eksik. ROM'u yeniden indirin."
+
+#: Cekirdek/Dosya.cs:166
+msgid "This is an incremental package: it only holds the differences to another build. Use the full package."
+msgstr "Bu artımlı bir paket: yalnızca başka bir derlemeyle arasındaki farkları içerir. Tam paketi kullanın."
+
+#: Cekirdek/Dosya.cs:170
+msgid "The package is damaged: an image does not match the SHA-256 in its manifest. Download the ROM again."
+msgstr "Paket bozuk: imajlardan biri manifest'teki SHA-256 ile uyuşmuyor. ROM'u yeniden indirin."
+
+#: Cekirdek/Dosya.cs:175
+msgid "payload.bin could not be read: {0}"
+msgstr "payload.bin okunamadı: {0}"
+
+#: Cekirdek/Dosya.cs:202
+msgid "No recovery image was found in this file."
+msgstr "Bu dosyada recovery imajı bulunamadı."
+
+#: Cekirdek/Dosya.cs:310
+msgid "{0} is too large to be a boot or recovery image."
+msgstr "{0}, boot ya da recovery imajı olamayacak kadar büyük."
+
+#: Cekirdek/Dosya.cs:314
+msgid "The zip is damaged: the checksum of {0} does not match. Download it again."
+msgstr "Zip bozuk: {0} dosyasının sağlaması tutmuyor. Yeniden indirin."
+
+#: Cekirdek/Dosya.cs:342
+msgid "The file was not found: {0}"
+msgstr "Dosya bulunamadı: {0}"
+
+#: Cekirdek/Dosya.cs:343
+msgid "Access was denied: {0}"
+msgstr "Erişim reddedildi: {0}"
+
+#: Cekirdek/Dosya.cs:344
+msgid "The file is damaged or incomplete: {0}"
+msgstr "Dosya bozuk ya da eksik: {0}"
+
+#: Cekirdek/Dosya.cs:345
+msgid "The file could not be read or written: {0}"
+msgstr "Dosya okunamadı ya da yazılamadı: {0}"
+
+#: Cekirdek/Dosya.cs:346
+msgid "There is not enough memory to read this file."
+msgstr "Bu dosyayı okumak için yeterli bellek yok."
+
+#: Cekirdek/Hukum.cs:100
+msgid "The device was not compared: {0} does not say which device it is for."
+msgstr "Cihaz karşılaştırılmadı: {0} hangi cihaz için olduğunu söylemiyor."
+
+#: Cekirdek/Hukum.cs:119
+msgid "Do not flash: this recovery is for {0}, the ROM is for {1}."
+msgstr "Yazmayın: bu recovery {0} için, ROM ise {1} için."
+
+#: Cekirdek/Hukum.cs:123
+msgid "Do not flash: it is not clear that this recovery is for {0}."
+msgstr "Yazmayın: bu recovery'nin {0} için olduğu belli değil."
+
+#: Cekirdek/Hukum.cs:124
+msgid "The recovery image does not contain a readable device name, and its file name does not mention {0} either. If you are sure it is for this device, add the device name to the file name and check again."
+msgstr "Recovery imajında okunabilen bir cihaz adı yok, dosya adında da {0} geçmiyor. Bu cihaz için olduğundan eminseniz cihaz adını dosya adına ekleyip yeniden denetleyin."
+
+#: Cekirdek/Hukum.cs:130
+msgid "This recovery does not depend on the ROM build."
+msgstr "Bu recovery ROM derlemesine bağlı değil."
+
+#: Cekirdek/Hukum.cs:131
+msgid "The {0} recovery does not decrypt /data, so the ROM's security patch and kernel do not have to match."
+msgstr "{0} recovery'si /data'yı çözmez, bu yüzden ROM'un güvenlik yamasının ve çekirdeğinin tutması gerekmez."
+
+#: Cekirdek/Hukum.cs:133
+msgid "On a ROM that encrypts /data, the data partition stays unreadable in this recovery."
+msgstr "/data'yı şifreleyen bir ROM'da veri bölümü bu recovery'de okunamaz."
+
+#: Cekirdek/Hukum.cs:148
+msgid "The kernel version of the ROM could not be read from boot.img, so the modules cannot be compared."
+msgstr "ROM'un çekirdek sürümü boot.img'den okunamadı, bu yüzden modüller karşılaştırılamıyor."
+
+#: Cekirdek/Hukum.cs:152
+msgid "No kernel module was found in this vendor_boot, so it cannot be compared with the ROM kernel."
+msgstr "Bu vendor_boot'ta çekirdek modülü bulunamadı, bu yüzden ROM'un çekirdeğiyle karşılaştırılamıyor."
+
+#: Cekirdek/Hukum.cs:156
+#: Cekirdek/Hukum.cs:161
+msgid "Do not flash this image on this ROM: Android may not start."
+msgstr "Bu imajı bu ROM'a yazmayın: Android açılmayabilir."
+
+#: Cekirdek/Hukum.cs:157
+msgid "The kernel modules in this vendor_boot were built for {0}, the ROM kernel is {1}. Android boots from vendor_boot too."
+msgstr "Bu vendor_boot'taki çekirdek modülleri {0} için derlenmiş, ROM'un çekirdeği {1}. Android de vendor_boot'tan açılır."
+
+#: Cekirdek/Hukum.cs:162
+msgid "The kernel version is the same, but the ROM kernel was built with clang {0} and the modules with clang {1}. The kernel was rebuilt, and these modules were not tested with it."
+msgstr "Çekirdek sürümü aynı, ama ROM'un çekirdeği clang {0} ile, modüller clang {1} ile derlenmiş. Çekirdek yeniden derlenmiş ve bu modüller onunla denenmedi."
+
+#: Cekirdek/Hukum.cs:166
+msgid "The kernel version matches, but the compiler could not be read on both sides. A rebuilt kernel with the same version cannot be ruled out."
+msgstr "Çekirdek sürümü tutuyor, ama derleyici iki tarafta da okunamadı. Aynı sürümle yeniden derlenmiş bir çekirdek olabilir."
+
+#: Cekirdek/Hukum.cs:173
+msgid "This image fits. Install the ROM, let Android start once, then flash this image to the new slot."
+msgstr "Bu imaj uyuyor. ROM'u kurun, Android'i bir kez açın, sonra bu imajı yeni slota yazın."
+
+#: Cekirdek/Hukum.cs:175
+#: Cekirdek/Hukum.cs:253
+msgid "Do not flash: with this image the ROM may no longer be able to unlock /data."
+msgstr "Yazmayın: bu imajla ROM kendi /data'sını bir daha açamayabilir."
+
+#: Cekirdek/Hukum.cs:177
+msgid "Android starts with this image, but the recovery cannot decrypt /data. Wait for an image built for this ROM."
+msgstr "Android bu imajla açılır, ama recovery /data'yı çözemez. Bu ROM için derlenmiş bir imaj bekleyin."
+
+#: Cekirdek/Hukum.cs:179
+msgid "Android starts with this image, but it is not certain that the recovery decrypts /data."
+msgstr "Android bu imajla açılır, ama recovery'nin /data'yı çözeceği kesin değil."
+
+#: Cekirdek/Hukum.cs:182
+msgid "The kernel modules fit the ROM kernel ({0}, clang {1})."
+msgstr "Çekirdek modülleri ROM'un çekirdeğine uyuyor ({0}, clang {1})."
+
+#: Cekirdek/Hukum.cs:186
+msgid "Until there is an image built for this ROM, keep the ROM's own vendor_boot in the new slot."
+msgstr "Bu ROM için derlenmiş bir imaj çıkana kadar yeni slotta ROM'un kendi vendor_boot'u kalsın."
+
+#: Cekirdek/Hukum.cs:195
+msgid "Installing this ROM writes its own vendor_boot to the inactive slot. Android starts, and the custom recovery is gone from that slot until you flash it again."
+msgstr "Bu ROM kurulurken etkin olmayan slota kendi vendor_boot'unu yazar. Android açılır; özel recovery, yeniden yazana kadar o slotta bulunmaz."
+
+#: Cekirdek/Hukum.cs:197
+msgid "This ROM does not write vendor_boot; the new slot keeps what it has. If that slot holds this image, Android may not start. Flash a vendor_boot that fits the ROM kernel to that slot first."
+msgstr "Bu ROM vendor_boot yazmaz; yeni slotta ne varsa o kalır. O slotta bu imaj varsa Android açılmayabilir. Önce o slota ROM'un çekirdeğine uyan bir vendor_boot yazın."
+
+#: Cekirdek/Hukum.cs:199
+msgid "This ROM does not write vendor_boot; the new slot keeps the vendor_boot it has. Check that image too."
+msgstr "Bu ROM vendor_boot yazmaz; yeni slotta kendi vendor_boot'u kalır. O imajı da denetleyin."
+
+#: Cekirdek/Hukum.cs:213
+msgid "This recovery cannot decrypt /data on this ROM."
+msgstr "Bu recovery bu ROM'da /data'yı çözemez."
+
+#: Cekirdek/Hukum.cs:214
+msgid "The ROM encrypts /data with fscrypt {0}, the recovery's fstab says {1}. Use a recovery whose fstab matches the ROM's /data line."
+msgstr "ROM /data'yı fscrypt {0} ile şifreliyor, recovery'nin fstab'ında {1} yazıyor. fstab'ı ROM'un /data satırına uyan bir recovery kullanın."
+
+#: Cekirdek/Hukum.cs:221
+#: Cekirdek/Hukum.cs:233
+msgid "This image fits this ROM."
+msgstr "Bu imaj bu ROM'a uyuyor."
+
+#: Cekirdek/Hukum.cs:228
+msgid "The recovery reports placeholder values on purpose (Android {0}, patch {1})."
+msgstr "Recovery bilerek yer tutucu değerler bildiriyor (Android {0}, yama {1})."
+
+#: Cekirdek/Hukum.cs:236
+msgid "Other ROM builds were not measured."
+msgstr "Başka ROM derlemeleriyle ölçülmedi."
+
+#: Cekirdek/Hukum.cs:239
+msgid "Not measured on this device: back up your data before you use this recovery."
+msgstr "Bu cihazda ölçülmedi: bu recovery'yi kullanmadan önce verilerinizi yedekleyin."
+
+#: Cekirdek/Hukum.cs:242
+msgid "The ROM's fstab could not be read, so it is not known whether it uses metadata encryption. With metadata encryption, a higher value in the recovery can upgrade the key, and Android can then no longer unlock /data."
+msgstr "ROM'un fstab'ı okunamadı, bu yüzden metadata şifrelemesi kullanıp kullanmadığı bilinmiyor. Metadata şifrelemesi varsa recovery'deki yüksek değer anahtarı yükseltebilir ve Android /data'yı bir daha açamayabilir."
+
+#: Cekirdek/Hukum.cs:244
+msgid "This ROM uses metadata encryption. A higher value in the recovery can upgrade the key, and Android can then no longer unlock /data."
+msgstr "Bu ROM metadata şifrelemesi kullanıyor. Recovery'deki yüksek değer anahtarı yükseltebilir ve Android /data'yı bir daha açamayabilir."
+
+#: Cekirdek/Hukum.cs:246
+msgid "This ROM has no metadata encryption, so the patch rule measured on tucana and bramble does not apply as is. Decrypt once in the recovery, then start Android and check that it still unlocks /data."
+msgstr "Bu ROM'da metadata şifrelemesi yok, bu yüzden tucana ve bramble'da ölçülen yama kuralı burada aynen geçerli değil. Recovery'de /data'yı bir kez çözün, sonra Android'i açıp /data'nın hâlâ açıldığını denetleyin."
+
+#: Cekirdek/Hukum.cs:255
+msgid "This recovery cannot decrypt /data on this ROM. Wait for an image built for this ROM."
+msgstr "Bu recovery bu ROM'da /data'yı çözemez. Bu ROM için derlenmiş bir imaj bekleyin."
+
+#: Cekirdek/Hukum.cs:257
+msgid "It is not certain that this recovery decrypts /data on this ROM."
+msgstr "Bu recovery'nin bu ROM'da /data'yı çözeceği kesin değil."
+
+#: Cekirdek/Hukum.cs:275
+msgid "The boot image header of the ROM has no Android version or security patch, so it is not known whether the recovery decrypts /data."
+msgstr "ROM'un boot başlığında Android sürümü ya da güvenlik yaması yok, bu yüzden recovery'nin /data'yı çözüp çözmeyeceği bilinmiyor."
+
+#: Cekirdek/Hukum.cs:277
+msgid "The recovery image has no Android version or security patch, so it is not known whether it decrypts /data."
+msgstr "Recovery imajında Android sürümü ya da güvenlik yaması yok, bu yüzden /data'yı çözüp çözmeyeceği bilinmiyor."
+
+#: Cekirdek/Hukum.cs:281
+msgid "The Android version ({0}) and the security patch month ({1}) are the same in both."
+msgstr "Android sürümü ({0}) ve güvenlik yaması ayı ({1}) ikisinde de aynı."
+
+#: Cekirdek/Hukum.cs:283
+msgid "The recovery reports Android {0} and patch {1}, the ROM Android {2} and patch {3}."
+msgstr "Recovery Android {0} ve {1} yamasını bildiriyor, ROM Android {2} ve {3} yamasını."
+
+#: Cekirdek/Hukum.cs:285
+msgid "Do not decrypt /data with this image: a higher value can upgrade the encryption key, and the ROM can then no longer unlock /data."
+msgstr "Bu imajla /data'yı çözmeyin: yüksek değer şifreleme anahtarını yükseltebilir ve ROM kendi /data'sını bir daha açamayabilir."
+
+#: Cekirdek/Hukum.cs:287
+msgid "With a lower value the key is refused in the recovery and /data stays encrypted. The key is not changed."
+msgstr "Düşük değerde anahtar recovery'de reddedilir ve /data şifreli kalır. Anahtar değişmez."
+
+#: Cekirdek/Hukum.cs:288
+msgid "The recovery reports Android {0}, the ROM Android {1}. The security patch month is the same."
+msgstr "Recovery Android {0} bildiriyor, ROM Android {1}. Güvenlik yaması ayı aynı."
+
+#: Cekirdek/Hukum.cs:297
+msgid "No verdict: do not flash until this is cleared up."
+msgstr "Hüküm yok: bu açıklığa kavuşmadan yazmayın."
+
+#: Cekirdek/Hukum.cs:315
+msgid "Image"
+msgstr "İmaj"
+
+#: Cekirdek/Hukum.cs:316
+msgid "Device"
+msgstr "Cihaz"
+
+#: Cekirdek/Hukum.cs:317
+msgid "Android version"
+msgstr "Android sürümü"
+
+#: Cekirdek/Hukum.cs:318
+msgid "Security patch"
+msgstr "Güvenlik yaması"
+
+#: Cekirdek/Hukum.cs:321
+msgid "Kernel / modules"
+msgstr "Çekirdek / modüller"
+
+#: Cekirdek/Hukum.cs:322
+msgid "Compiler"
+msgstr "Derleyici"
+
+#: Cekirdek/Hukum.cs:327
+msgid "Kernel"
+msgstr "Çekirdek"
+
+#: Cekirdek/Hukum.cs:329
+msgid "Metadata encryption"
+msgstr "Metadata şifreleme"
+
+#: Cekirdek/Hukum.cs:334
+msgid "Written by the ROM"
+msgstr "ROM'un yazdığı"
+
+#: Cekirdek/Hukum.cs:334
+msgid "{0} partitions, including {1}"
+msgstr "{0} bölüm, aralarında {1}"
+
+#: Cekirdek/Hukum.cs:338
+msgid "boot, header v{0}"
+msgstr "boot, başlık v{0}"
+
+#: Cekirdek/Hukum.cs:342
+msgid "vendor_boot, header v{0}"
+msgstr "vendor_boot, başlık v{0}"
+
+#: Cekirdek/Hukum.cs:342
+msgid "recovery, header v{0}"
+msgstr "recovery, başlık v{0}"
+
+#: Cekirdek/Hukum.cs:347
+msgid "yes"
+msgstr "evet"
+
+#: Cekirdek/Hukum.cs:347
+msgid "no"
+msgstr "hayır"
+
+#: Cekirdek/Hukum.cs:359
+msgid "Result: "
+msgstr "Sonuç: "
+
+#: Cekirdek/Imaj.cs:72
+msgid "This is not an Android boot, recovery or vendor_boot image."
+msgstr "Bu bir Android boot, recovery ya da vendor_boot imajı değil."
+
+#: Cekirdek/Imaj.cs:74
+msgid "The image is incomplete."
+msgstr "İmaj eksik."
+
+#: Cekirdek/Imaj.cs:148
+msgid "The vendor_boot image is incomplete: its ramdisk ends after the end of the file."
+msgstr "vendor_boot imajı eksik: ramdisk'i dosyanın sonundan sonra bitiyor."
+
+#: Cekirdek/Imaj.cs:170
+msgid "The ramdisk of the vendor_boot image could not be unpacked: {0}"
+msgstr "vendor_boot imajının ramdisk'i açılamadı: {0}"
+
+#: Cekirdek/Imaj.cs:173
+msgid "prop.default was not found in the vendor_boot ramdisk, so its Android version and security patch are unknown."
+msgstr "vendor_boot ramdisk'inde prop.default bulunamadı, bu yüzden Android sürümü ve güvenlik yaması bilinmiyor."
+
+#: Cekirdek/Hukum.cs
+msgid "The values match. Check yourself that both files are for the same device."
+msgstr "Değerler tutuyor. İki dosyanın da aynı cihaz için olduğunu kendiniz denetleyin."
+
+#: Cekirdek/Hukum.cs
+msgid "If you have the whole ROM zip, choose that instead."
+msgstr "ROM zip'inin tamamı elinizdeyse onu seçin."
+
+#: Cekirdek/Hukum.cs
+msgid "If they are for the same device: install the ROM, let Android start once, then flash this image to the new slot."
+msgstr "Aynı cihaz içinlerse: ROM'u kurun, Android'i bir kez açın, sonra bu imajı yeni slota yazın."
+
+#: Cekirdek/Hukum.cs
+msgid "vendor_boot header version {0} is not supported."
+msgstr "vendor_boot başlık sürümü {0} desteklenmiyor."
+
+#: Cekirdek/Hukum.cs
+msgid "This is the ROM's own vendor_boot, so it fits."
+msgstr "Bu, ROM'un kendi vendor_boot'u; uyar."
+
+#: Cekirdek/Hukum.cs
+msgid "The image is identical to the vendor_boot in the ROM package."
+msgstr "İmaj, ROM paketindeki vendor_boot ile birebir aynı."
+
+#: Cekirdek/Hukum.cs
+msgid "The ROM kernel does not have a GKI version, so the modules in this vendor_boot cannot be compared."
+msgstr "ROM'un çekirdeği GKI sürümü taşımıyor, bu yüzden bu vendor_boot'taki modüller karşılaştırılamıyor."
+
+#: Cekirdek/Hukum.cs
+msgid "The kernel module {0} was built for {1}, the ROM kernel is {2}. Android boots from vendor_boot too."
+msgstr "{0} çekirdek modülü {1} için derlenmiş, ROM'un çekirdeği {2}. Android de vendor_boot'tan açılır."
+
+#: Cekirdek/Hukum.cs
+msgid "The modules can only be compared with the ROM's own vendor_boot. Choose the whole ROM zip."
+msgstr "Modüller yalnızca ROM'un kendi vendor_boot'uyla karşılaştırılabilir. ROM zip'inin tamamını seçin."
+
+#: Cekirdek/Hukum.cs
+msgid "Do not flash this image on this ROM: some kernel modules will not load."
+msgstr "Bu imajı bu ROM'a yazmayın: bazı çekirdek modülleri yüklenmez."
+
+#: Cekirdek/Hukum.cs
+msgid "{0} kernel modules expect symbols that this combination does not provide in the same version ({1}). The kernel refuses such modules; hardware can stop working, or Android may not start."
+msgstr "{0} çekirdek modülü, bu ikilinin aynı sürümde sunmadığı semboller bekliyor ({1}). Çekirdek böyle modülleri yüklemez; bir donanım çalışmayabilir ya da Android açılmayabilir."
+
+#: Cekirdek/Hukum.cs
+msgid "The recovery cannot decrypt /data on this ROM. Wait for an image built for this ROM."
+msgstr "Recovery bu ROM'da /data'yı çözemez. Bu ROM için derlenmiş bir imaj bekleyin."
+
+#: Cekirdek/Hukum.cs
+msgid "The files match, but this was not measured on a phone: keep the ROM's own vendor_boot.img at hand."
+msgstr "Dosyalar tutuyor, ama telefonda ölçülmedi: ROM'un kendi vendor_boot.img dosyası elinizin altında olsun."
+
+#: Cekirdek/Hukum.cs
+msgid "The kernel modules are identical to those in the ROM's own vendor_boot."
+msgstr "Çekirdek modülleri ROM'un kendi vendor_boot'undakilerle birebir aynı."
+
+#: Cekirdek/Hukum.cs
+msgid "No conflict was found in the kernel modules, but not every module or symbol could be checked, so the comparison is incomplete."
+msgstr "Çekirdek modüllerinde çelişki bulunmadı, ama her modül ya da sembol denetlenemediği için karşılaştırma eksik."
+
+#: Cekirdek/Hukum.cs
+msgid "The kernel modules differ from the ROM's own ones ({0} of {1} are identical), but the symbols they use have the same versions."
+msgstr "Çekirdek modülleri ROM'unkilerden farklı ({1} modülün {0} tanesi aynı), ama kullandıkları sembollerin sürümleri tutuyor."
+
+#: Cekirdek/Hukum.cs
+msgid "vendor_boot header version 4: these results come from comparing the files. The rule was not measured on a phone."
+msgstr "vendor_boot başlık sürümü 4: bu sonuç dosyaların karşılaştırılmasına dayanır. Kural telefonda ölçülmedi."
+
+#: Cekirdek/Hukum.cs
+msgid "In this image the recovery is a separate ramdisk fragment. The result is for flashing the whole image. If only the fragment is flashed (fastboot flash vendor_boot:recovery), the ROM's modules stay in place."
+msgstr "Bu imajda recovery ayrı bir ramdisk parçası. Sonuç, imajın tamamının yazılması içindir. Yalnızca parça yazılırsa (fastboot flash vendor_boot:recovery) ROM'un modülleri yerinde kalır."
+
+#: Cekirdek/Hukum.cs
+msgid "Kernel interface (KMI)"
+msgstr "Çekirdek arayüzü (KMI)"
+
+#: Cekirdek/Hukum.cs
+msgid "Modules in vendor_boot"
+msgstr "vendor_boot'taki modüller"
+
+#: Arayuz/ImajSecForm.cs
+msgid "Stopping..."
+msgstr "Durduruluyor..."
+
+#: Arayuz/ImajSecForm.cs
+msgid "Saving the images: {0}%"
+msgstr "İmajlar kaydediliyor: %{0}"
+
+#: Arayuz/ImajSecForm.cs
+msgid "Stopped. No unfinished file was left behind."
+msgstr "Durduruldu. Yarım kalmış dosya bırakılmadı."
+
+#: Arayuz/ImajSecForm.cs
+msgid "Stop saving"
+msgstr "Kaydetmeyi durdur"
+
+#: Arayuz/ImajSecForm.cs
+msgid "Save images from the ROM"
+msgstr "ROM'dan imaj kaydet"
+
+#: Arayuz/ImajSecForm.cs
+msgid "Images in the package"
+msgstr "Paketteki imajlar"
+
+#: Arayuz/ImajSecForm.cs
+msgid "Size"
+msgstr "Boyut"
+
+#: Arayuz/ImajSecForm.cs
+msgid "Contents"
+msgstr "İçeriği"
+
+#: Arayuz/ImajSecForm.cs
+msgid "Recommended"
+msgstr "Önerilenler"
+
+#: Arayuz/ImajSecForm.cs
+msgid "All"
+msgstr "Tümü"
+
+#: Arayuz/ImajSecForm.cs
+msgid "None"
+msgstr "Hiçbiri"
+
+#: Arayuz/ImajSecForm.cs
+msgid "Change folder..."
+msgstr "Klasörü değiştir..."
+
+#: Arayuz/ImajSecForm.cs
+msgid "Cancel"
+msgstr "Vazgeç"
+
+#: Arayuz/ImajSecForm.cs
+msgid "Save"
+msgstr "Kaydet"
+
+#: Arayuz/ImajSecForm.cs
+msgid "Selected: {0} of {1}, {2}"
+msgstr "Seçili: {1} imajdan {0} tanesi, {2}"
+
+#: Arayuz/ImajSecForm.cs
+msgid "Folder: {0}"
+msgstr "Klasör: {0}"
+
+#: Arayuz/ImajSecForm.cs
+msgid "A new folder with the ROM's name is created here"
+msgstr "Burada ROM'un adıyla yeni bir klasör açılır"
+
+#: Arayuz/ImajSecForm.cs
+msgid "Generic ramdisk"
+msgstr "Genel ramdisk"
+
+#: Arayuz/ImajSecForm.cs
+msgid "Vendor ramdisk; holds the recovery on some devices"
+msgstr "Üretici ramdisk'i; bazı cihazlarda recovery de burada"
+
+#: Arayuz/ImajSecForm.cs
+msgid "Kernel modules"
+msgstr "Çekirdek modülleri"
+
+#: Arayuz/ImajSecForm.cs
+msgid "The ROM's own recovery"
+msgstr "ROM'un kendi recovery'si"
+
+#: Arayuz/ImajSecForm.cs
+msgid "Device tree overlay"
+msgstr "Aygıt ağacı eklentisi"
+
+#: Arayuz/ImajSecForm.cs
+msgid "Verified boot"
+msgstr "Doğrulanmış açılış"
+
+#: Arayuz/ImajSecForm.cs
+msgid "System partition"
+msgstr "Sistem bölümü"
+
+#: Arayuz/ImajSecForm.cs
+msgid "Device firmware"
+msgstr "Cihaz yazılımı"
+
+#: Arayuz/ImajSecForm.cs
+msgid "The package has an image with an invalid name: {0}"
+msgstr "Pakette adı geçersiz bir imaj var: {0}"
+
+#: Arayuz/ImajSecForm.cs
+msgid "There is not enough free space in {0}: {1} is needed, {2} is free."
+msgstr "{0} içinde yeterli boş yer yok: {1} gerekiyor, {2} boş."
+
+#: Cekirdek/Hukum.cs
+msgid "rules {0}"
+msgstr "kurallar {0}"
+
+#: Cekirdek/Hukum.cs
+msgid "Rules {0}"
+msgstr "Kurallar {0}"
+
+#: Arayuz/HakkindaForm.cs
+msgid "Source code"
+msgstr "Kaynak kod"
+
+#: Arayuz/HakkindaForm.cs
+msgid "Releases and downloads"
+msgstr "Sürümler ve indirme"
+
+#: Arayuz/HakkindaForm.cs
+msgid "Report a problem"
+msgstr "Sorun bildir"

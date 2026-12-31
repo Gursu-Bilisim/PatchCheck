@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Çekirdeğin testleri: pencere yok, ek NuGet paketi yok. Çalıştırma: TEST.bat ya da
+       dotnet run -c Release (Testler klasöründe), istenirse ardından ROM klasörünün yolu. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>PatchCheck.Testler</RootNamespace>
+    <AssemblyName>PatchCheck.Testler</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Cekirdek\*.cs" LinkBase="Cekirdek" />
+    <EmbeddedResource Include="..\..\Ortak\cihazlar.json" LogicalName="cihazlar.json" />
+    <EmbeddedResource Include="..\Diller\*.po" LogicalName="Dil.%(Filename).po" />
+    <EmbeddedResource Include="..\..\Ortak\gercek-ornekler.json" LogicalName="gercek-ornekler.json" />
+  </ItemGroup>
+
+</Project>

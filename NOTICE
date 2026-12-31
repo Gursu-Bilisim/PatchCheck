@@ -1,0 +1,5 @@
+PatchCheck
+Copyright 2026 Gürsu Bilişim
+
+The LZMA decoder in Windows/Cekirdek/FoxUnpack3.cs is ported from LzmaSpec.cpp,
+a public domain reference decoder by Igor Pavlov.

@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <PlatformTarget>x64</PlatformTarget>
+    <RootNamespace>PatchCheck</RootNamespace>
+    <AssemblyName>PatchCheck</AssemblyName>
+    <Version>0.3.3</Version>
+    <ApplicationIcon>Simge\PatchCheck.ico</ApplicationIcon>
+    <Product>PatchCheck</Product>
+    <Company>Gürsu Bilişim</Company>
+    <Copyright>Copyright (c) 2026 Gürsu Bilişim</Copyright>
+    <Description>Özel recovery imajının kurulacak ROM'a uyup uymadığını denetler.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Testler ayrı projedir (Testler\Testler.csproj) -->
+    <Compile Remove="Testler\**" />
+    <EmbeddedResource Remove="Testler\**" />
+    <None Remove="Testler\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Simge\PatchCheck.ico" LogicalName="PatchCheck.ico" />
+    <!-- Hakkında penceresindeki Gürsu Bilişim logosu; dosya yoksa pencere program simgesini gösterir -->
+    <EmbeddedResource Include="Simge\GursuBilisim.png" LogicalName="Logo.png" Condition="Exists('Simge\GursuBilisim.png')" />
+    <EmbeddedResource Include="..\Ortak\cihazlar.json" LogicalName="cihazlar.json" />
+    <!-- Arayüz çevirileri (gettext). Dil.cs, "Dil.<kod>.po" adlı kaynakları dil olarak listeler. -->
+    <EmbeddedResource Include="Diller\*.po" LogicalName="Dil.%(Filename).po" />
+  </ItemGroup>
+
+</Project>

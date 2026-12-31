@@ -1,0 +1,20 @@
+{
+  "noDecrypt": {
+    "jackpotlte": {
+      "en": "Samsung Galaxy A8 2018 (SM-A530F), built for the Treble partition layout (physical SYSTEM, VENDOR, PRODUCT, ODM)",
+      "tr": "Samsung Galaxy A8 2018 (SM-A530F), Treble bölüm düzeni için derlendi (fiziksel SYSTEM, VENDOR, PRODUCT, ODM)"
+    }
+  },
+  "placeholderMeasured": {
+    "beryllium": {
+      "en": "Measured 2026-10-30: OrangeFox fox_12.0_5 Enjoy (ThRE-Team/sdm845_fox) on BaikalOS 17 DEV-20261029-05",
+      "tr": "30.10.2026'da ölçüldü: BaikalOS 17 DEV-20261029-05 üzerinde OrangeFox fox_12.0_5 Enjoy (ThRE-Team/sdm845_fox)"
+    }
+  },
+  "placeholderMetadataMeasured": {
+    "gts7xlwifi": {
+      "en": "Measured 2026-11-02 to 2026-11-09 on LineageOS 24.0-20261029-nightly (Samsung QSEE keymaster and MDFPP gatekeeper); Android unlocked /data after every decrypting session",
+      "tr": "2-9.11.2026 arasında LineageOS 24.0-20261029-nightly üzerinde ölçüldü (Samsung QSEE keymaster ve MDFPP gatekeeper); /data'nın çözüldüğü her oturumdan sonra Android /data'yı açtı"
+    }
+  }
+}

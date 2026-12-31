@@ -1,0 +1,784 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PatchCheck\n"
+"POT-Creation-Date: 2026-12-31 02:05+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: Arayuz/AnaPencere.cs:63
+msgid "Drop the ROM here: OTA zip, payload.bin or the ROM's boot.img."
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:64
+msgid "Drop the recovery here: OrangeFox or TWRP zip, recovery.img, vendor_boot.img or a Samsung tar."
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:82
+#: Arayuz/AnaPencere.cs:458
+msgid "Save the ROM's images..."
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:84
+msgid "Copy report"
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:139
+msgid "&File"
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:140
+msgid "Choose &ROM..."
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:141
+msgid "Choose r&ecovery..."
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:142
+msgid "&Clear both"
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:144
+msgid "E&xit"
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:146
+msgid "&Settings"
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:147
+msgid "Language"
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:150
+msgid "Theme"
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:151
+msgid "Follow Windows"
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:151
+msgid "Light"
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:151
+msgid "Dark"
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:156
+msgid "&About"
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:167
+msgid "The change takes effect the next time the program starts."
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:202
+msgid "Choose the ROM"
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:202
+msgid "Choose the recovery"
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:203
+msgid "ROM (zip, payload.bin, boot.img)"
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:203
+msgid "Recovery (zip, img, tar)"
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:204
+msgid "All files"
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:225
+msgid "This is neither a ROM nor a recovery: no payload.bin, boot.img or recovery image was found in it."
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:247
+msgid "Both files are ROMs. Choose one ROM and one recovery."
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:247
+msgid "Both files are recoveries. Choose one ROM and one recovery."
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:252
+msgid "This file is a ROM, so it was put in the ROM box."
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:252
+msgid "This file is a recovery, so it was put in the recovery box."
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:258
+msgid "The ROM's boot image"
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:259
+msgid "A recovery image"
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:263
+msgid "What is this file?"
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:264
+msgid "Boot and recovery images have the same header, so they cannot be told apart from the content."
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:315
+#: Arayuz/AnaPencere.cs:445
+msgid "Unexpected error: {0}"
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:337
+msgid "No result: a file could not be read."
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:339
+#: Arayuz/AnaPencere.cs:364
+msgid "Reading..."
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:339
+msgid "Nothing is unpacked to disk."
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:345
+msgid "Now choose the ROM you are going to install."
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:345
+msgid "This recovery depends on the ROM build, so it cannot be checked on its own."
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:347
+msgid "Now choose the recovery."
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:349
+msgid "Does this recovery fit the ROM you are going to install?"
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:349
+msgid "Choose both files, or drop them anywhere on this window. The program only reads the files; it does not write to the phone."
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:372
+msgid "security patch {0}"
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:384
+msgid "The report was copied to the clipboard."
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:388
+msgid "The clipboard is in use by another program. Try again."
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:398
+#: Arayuz/AnaPencere.cs:470
+msgid "Stopping..."
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:430
+msgid "Saving the images: {0}%"
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:440
+msgid "Saved and verified: {0}"
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:441
+msgid "Not saved, because the file exists already: {0}"
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:449
+msgid "Stopped. No unfinished file was left behind."
+msgstr ""
+
+#: Arayuz/AnaPencere.cs:458
+msgid "Stop saving"
+msgstr ""
+
+#: Arayuz/DosyaKutusu.cs:43
+msgid "Choose..."
+msgstr ""
+
+#: Arayuz/DosyaKutusu.cs:44
+msgid "Remove"
+msgstr ""
+
+#: Arayuz/HakkindaForm.cs:23
+msgid "About PatchCheck"
+msgstr ""
+
+#: Arayuz/HakkindaForm.cs:42
+msgid "Checks whether a custom recovery fits the ROM you are going to install. It uses the rules of patch-check.ps1."
+msgstr ""
+
+#: Arayuz/HakkindaForm.cs:43
+msgid "Copyright (c) 2026 Gürsu Bilişim. Distributed under the Apache License 2.0."
+msgstr ""
+
+#: Arayuz/HakkindaForm.cs:45
+msgid "Source code"
+msgstr ""
+
+#: Arayuz/HakkindaForm.cs:46
+msgid "Releases and downloads"
+msgstr ""
+
+#: Arayuz/HakkindaForm.cs:47
+msgid "Report a problem"
+msgstr ""
+
+#: Arayuz/HakkindaForm.cs:48
+msgid "Rules {0}"
+msgstr ""
+
+#: Arayuz/HakkindaForm.cs:49
+msgid "Close"
+msgstr ""
+
+#: Arayuz/ImajSecForm.cs:31
+msgid "Save images from the ROM"
+msgstr ""
+
+#: Arayuz/ImajSecForm.cs:49
+msgid "Images in the package"
+msgstr ""
+
+#: Arayuz/ImajSecForm.cs:51
+#: Cekirdek/Hukum.cs:401
+msgid "Image"
+msgstr ""
+
+#: Arayuz/ImajSecForm.cs:52
+msgid "Size"
+msgstr ""
+
+#: Arayuz/ImajSecForm.cs:53
+msgid "Contents"
+msgstr ""
+
+#: Arayuz/ImajSecForm.cs:73
+msgid "Recommended"
+msgstr ""
+
+#: Arayuz/ImajSecForm.cs:74
+msgid "All"
+msgstr ""
+
+#: Arayuz/ImajSecForm.cs:75
+msgid "None"
+msgstr ""
+
+#: Arayuz/ImajSecForm.cs:84
+msgid "Change folder..."
+msgstr ""
+
+#: Arayuz/ImajSecForm.cs:87
+msgid "Cancel"
+msgstr ""
+
+#: Arayuz/ImajSecForm.cs:89
+msgid "Save"
+msgstr ""
+
+#: Arayuz/ImajSecForm.cs:133
+msgid "Selected: {0} of {1}, {2}"
+msgstr ""
+
+#: Arayuz/ImajSecForm.cs:134
+msgid "Folder: {0}"
+msgstr ""
+
+#: Arayuz/ImajSecForm.cs:142
+msgid "A new folder with the ROM's name is created here"
+msgstr ""
+
+#: Arayuz/SonucKarti.cs:36
+msgid "Result"
+msgstr ""
+
+#: Arayuz/SonucKarti.cs:80
+msgid "Hide details"
+msgstr ""
+
+#: Arayuz/SonucKarti.cs:80
+msgid "Show details"
+msgstr ""
+
+#: Arayuz/SonucKarti.cs:145
+msgid "different"
+msgstr ""
+
+#: Arayuz/SonucKarti.cs:145
+msgid "same"
+msgstr ""
+
+#: Arayuz/SonucKarti.cs:162
+msgid "Fits"
+msgstr ""
+
+#: Arayuz/SonucKarti.cs:162
+msgid "Caution"
+msgstr ""
+
+#: Arayuz/SonucKarti.cs:162
+msgid "Do not flash"
+msgstr ""
+
+#: Cekirdek/CihazTablolari.cs:41
+msgid "{0} next to the program could not be read: {1}"
+msgstr ""
+
+#: Cekirdek/Dosya.cs:143
+msgid "This file is not a ROM package: it has neither payload.bin nor boot.img at its root."
+msgstr ""
+
+#: Cekirdek/Dosya.cs:172
+msgid "payload.bin has no boot partition."
+msgstr ""
+
+#: Cekirdek/Dosya.cs:203
+#: Cekirdek/ImajKaydedici.cs:165
+msgid "The payload manifest has no SHA-256 for {0}, so the image cannot be verified."
+msgstr ""
+
+#: Cekirdek/Dosya.cs:211
+#: Cekirdek/ImajKaydedici.cs:200
+#: Cekirdek/ImajKaydedici.cs:205
+msgid "payload.bin is incomplete. Download the ROM again."
+msgstr ""
+
+#: Cekirdek/Dosya.cs:214
+#: Cekirdek/ImajKaydedici.cs:169
+msgid "This is an incremental package: it only holds the differences to another build. Use the full package."
+msgstr ""
+
+#: Cekirdek/Dosya.cs:218
+#: Cekirdek/ImajKaydedici.cs:219
+msgid "The package is damaged: an image does not match the SHA-256 in its manifest. Download the ROM again."
+msgstr ""
+
+#: Cekirdek/Dosya.cs:223
+#: Cekirdek/ImajKaydedici.cs:195
+#: Cekirdek/ImajKaydedici.cs:241
+msgid "payload.bin could not be read: {0}"
+msgstr ""
+
+#: Cekirdek/Dosya.cs:250
+msgid "No recovery image was found in this file."
+msgstr ""
+
+#: Cekirdek/Dosya.cs:312
+msgid "{0} is too large to be a boot or recovery image."
+msgstr ""
+
+#: Cekirdek/Dosya.cs:316
+#: Cekirdek/ImajKaydedici.cs:302
+msgid "The zip is damaged: the checksum of {0} does not match. Download it again."
+msgstr ""
+
+#: Cekirdek/Dosya.cs:346
+msgid "The file was not found: {0}"
+msgstr ""
+
+#: Cekirdek/Dosya.cs:347
+msgid "Access was denied: {0}"
+msgstr ""
+
+#: Cekirdek/Dosya.cs:348
+msgid "The file is damaged or incomplete: {0}"
+msgstr ""
+
+#: Cekirdek/Dosya.cs:349
+msgid "The file could not be read or written: {0}"
+msgstr ""
+
+#: Cekirdek/Dosya.cs:350
+msgid "There is not enough memory to read this file."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:130
+msgid "Do not flash: this recovery is for {0}, the ROM is for {1}."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:134
+msgid "Do not flash: it is not clear that this recovery is for {0}."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:135
+msgid "The recovery image does not contain a readable device name, and its file name does not mention {0} either. If you are sure it is for this device, add the device name to the file name and check again."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:145
+msgid "The device was not compared: {0} does not say which device it is for."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:148
+msgid "The values match. Check yourself that both files are for the same device."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:149
+msgid "If you have the whole ROM zip, choose that instead."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:151
+msgid "If they are for the same device: install the ROM, let Android start once, then flash this image to the new slot."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:156
+msgid "This recovery does not depend on the ROM build."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:157
+msgid "The {0} recovery does not decrypt /data, so the ROM's security patch and kernel do not have to match."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:159
+msgid "On a ROM that encrypts /data, the data partition stays unreadable in this recovery."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:175
+msgid "The kernel version of the ROM could not be read from boot.img, so the modules cannot be compared."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:179
+msgid "No kernel module was found in this vendor_boot, so it cannot be compared with the ROM kernel."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:183
+#: Cekirdek/Hukum.cs:188
+#: Cekirdek/Hukum.cs:240
+msgid "Do not flash this image on this ROM: Android may not start."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:184
+msgid "The kernel modules in this vendor_boot were built for {0}, the ROM kernel is {1}. Android boots from vendor_boot too."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:189
+msgid "The kernel version is the same, but the ROM kernel was built with clang {0} and the modules with clang {1}. The kernel was rebuilt, and these modules were not tested with it."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:193
+msgid "The kernel version matches, but the compiler could not be read on both sides. A rebuilt kernel with the same version cannot be ruled out."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:200
+msgid "This image fits. Install the ROM, let Android start once, then flash this image to the new slot."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:202
+#: Cekirdek/Hukum.cs:258
+#: Cekirdek/Hukum.cs:339
+msgid "Do not flash: with this image the ROM may no longer be able to unlock /data."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:204
+msgid "Android starts with this image, but the recovery cannot decrypt /data. Wait for an image built for this ROM."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:206
+msgid "Android starts with this image, but it is not certain that the recovery decrypts /data."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:209
+msgid "The kernel modules fit the ROM kernel ({0}, clang {1})."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:213
+msgid "Until there is an image built for this ROM, keep the ROM's own vendor_boot in the new slot."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:230
+msgid "This is the ROM's own vendor_boot, so it fits."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:231
+msgid "The image is identical to the vendor_boot in the ROM package."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:237
+msgid "The ROM kernel does not have a GKI version, so the modules in this vendor_boot cannot be compared."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:241
+msgid "The kernel module {0} was built for {1}, the ROM kernel is {2}. Android boots from vendor_boot too."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:244
+msgid "The modules can only be compared with the ROM's own vendor_boot. Choose the whole ROM zip."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:250
+msgid "Do not flash this image on this ROM: some kernel modules will not load."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:253
+msgid "{0} kernel modules expect symbols that this combination does not provide in the same version ({1}). The kernel refuses such modules; hardware can stop working, or Android may not start."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:260
+msgid "The recovery cannot decrypt /data on this ROM. Wait for an image built for this ROM."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:261
+msgid "The files match, but this was not measured on a phone: keep the ROM's own vendor_boot.img at hand."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:263
+msgid "The kernel modules are identical to those in the ROM's own vendor_boot."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:265
+msgid "No conflict was found in the kernel modules, but not every module or symbol could be checked, so the comparison is incomplete."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:266
+msgid "The kernel modules differ from the ROM's own ones ({0} of {1} are identical), but the symbols they use have the same versions."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:270
+msgid "vendor_boot header version 4: these results come from comparing the files. The rule was not measured on a phone."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:272
+msgid "In this image the recovery is a separate ramdisk fragment. The result is for flashing the whole image. If only the fragment is flashed (fastboot flash vendor_boot:recovery), the ROM's modules stay in place."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:281
+msgid "Installing this ROM writes its own vendor_boot to the inactive slot. Android starts, and the custom recovery is gone from that slot until you flash it again."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:283
+msgid "This ROM does not write vendor_boot; the new slot keeps what it has. If that slot holds this image, Android may not start. Flash a vendor_boot that fits the ROM kernel to that slot first."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:285
+msgid "This ROM does not write vendor_boot; the new slot keeps the vendor_boot it has. Check that image too."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:299
+msgid "This recovery cannot decrypt /data on this ROM."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:300
+msgid "The ROM encrypts /data with fscrypt {0}, the recovery's fstab says {1}. Use a recovery whose fstab matches the ROM's /data line."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:307
+#: Cekirdek/Hukum.cs:319
+msgid "This image fits this ROM."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:314
+msgid "The recovery reports placeholder values on purpose (Android {0}, patch {1})."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:322
+msgid "Other ROM builds were not measured."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:325
+msgid "Not measured on this device: back up your data before you use this recovery."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:328
+msgid "The ROM's fstab could not be read, so it is not known whether it uses metadata encryption. With metadata encryption, a higher value in the recovery can upgrade the key, and Android can then no longer unlock /data."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:330
+msgid "This ROM uses metadata encryption. A higher value in the recovery can upgrade the key, and Android can then no longer unlock /data."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:332
+msgid "This ROM has no metadata encryption, so the patch rule measured on tucana and bramble does not apply as is. Decrypt once in the recovery, then start Android and check that it still unlocks /data."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:341
+msgid "This recovery cannot decrypt /data on this ROM. Wait for an image built for this ROM."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:343
+msgid "It is not certain that this recovery decrypts /data on this ROM."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:361
+msgid "The boot image header of the ROM has no Android version or security patch, so it is not known whether the recovery decrypts /data."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:363
+msgid "The recovery image has no Android version or security patch, so it is not known whether it decrypts /data."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:367
+msgid "The Android version ({0}) and the security patch month ({1}) are the same in both."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:369
+msgid "The recovery reports Android {0} and patch {1}, the ROM Android {2} and patch {3}."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:371
+msgid "Do not decrypt /data with this image: a higher value can upgrade the encryption key, and the ROM can then no longer unlock /data."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:373
+msgid "With a lower value the key is refused in the recovery and /data stays encrypted. The key is not changed."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:374
+msgid "The recovery reports Android {0}, the ROM Android {1}. The security patch month is the same."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:383
+msgid "No verdict: do not flash until this is cleared up."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:402
+msgid "Device"
+msgstr ""
+
+#: Cekirdek/Hukum.cs:403
+msgid "Android version"
+msgstr ""
+
+#: Cekirdek/Hukum.cs:404
+msgid "Security patch"
+msgstr ""
+
+#: Cekirdek/Hukum.cs:408
+#: Cekirdek/Hukum.cs:420
+#: Cekirdek/ImajKaydedici.cs:54
+msgid "Kernel"
+msgstr ""
+
+#: Cekirdek/Hukum.cs:409
+msgid "Kernel interface (KMI)"
+msgstr ""
+
+#: Cekirdek/Hukum.cs:410
+msgid "Modules in vendor_boot"
+msgstr ""
+
+#: Cekirdek/Hukum.cs:414
+msgid "Kernel / modules"
+msgstr ""
+
+#: Cekirdek/Hukum.cs:415
+msgid "Compiler"
+msgstr ""
+
+#: Cekirdek/Hukum.cs:422
+msgid "Metadata encryption"
+msgstr ""
+
+#: Cekirdek/Hukum.cs:427
+msgid "Written by the ROM"
+msgstr ""
+
+#: Cekirdek/Hukum.cs:427
+msgid "{0} partitions, including {1}"
+msgstr ""
+
+#: Cekirdek/Hukum.cs:431
+msgid "boot, header v{0}"
+msgstr ""
+
+#: Cekirdek/Hukum.cs:435
+msgid "vendor_boot, header v{0}"
+msgstr ""
+
+#: Cekirdek/Hukum.cs:435
+msgid "recovery, header v{0}"
+msgstr ""
+
+#: Cekirdek/Hukum.cs:440
+msgid "yes"
+msgstr ""
+
+#: Cekirdek/Hukum.cs:440
+msgid "no"
+msgstr ""
+
+#: Cekirdek/Hukum.cs:448
+msgid "rules {0}"
+msgstr ""
+
+#: Cekirdek/Hukum.cs:452
+msgid "Result: "
+msgstr ""
+
+#: Cekirdek/Imaj.cs:78
+msgid "This is not an Android boot, recovery or vendor_boot image."
+msgstr ""
+
+#: Cekirdek/Imaj.cs:80
+msgid "The image is incomplete."
+msgstr ""
+
+#: Cekirdek/Imaj.cs:150
+msgid "vendor_boot header version {0} is not supported."
+msgstr ""
+
+#: Cekirdek/Imaj.cs:154
+msgid "The vendor_boot image is incomplete: its ramdisk ends after the end of the file."
+msgstr ""
+
+#: Cekirdek/Imaj.cs:193
+msgid "The ramdisk of the vendor_boot image could not be unpacked: {0}"
+msgstr ""
+
+#: Cekirdek/Imaj.cs:196
+msgid "prop.default was not found in the vendor_boot ramdisk, so its Android version and security patch are unknown."
+msgstr ""
+
+#: Cekirdek/ImajKaydedici.cs:55
+msgid "Generic ramdisk"
+msgstr ""
+
+#: Cekirdek/ImajKaydedici.cs:56
+msgid "Vendor ramdisk; holds the recovery on some devices"
+msgstr ""
+
+#: Cekirdek/ImajKaydedici.cs:57
+msgid "Kernel modules"
+msgstr ""
+
+#: Cekirdek/ImajKaydedici.cs:58
+msgid "The ROM's own recovery"
+msgstr ""
+
+#: Cekirdek/ImajKaydedici.cs:59
+msgid "Device tree overlay"
+msgstr ""
+
+#: Cekirdek/ImajKaydedici.cs:60
+msgid "Verified boot"
+msgstr ""
+
+#: Cekirdek/ImajKaydedici.cs:61
+msgid "System partition"
+msgstr ""
+
+#: Cekirdek/ImajKaydedici.cs:61
+msgid "Device firmware"
+msgstr ""
+
+#: Cekirdek/ImajKaydedici.cs:103
+msgid "The package has an image with an invalid name: {0}"
+msgstr ""
+
+#: Cekirdek/ImajKaydedici.cs:144
+msgid "There is not enough free space in {0}: {1} is needed, {2} is free."
+msgstr ""
+

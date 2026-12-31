@@ -1,0 +1,65 @@
+# Windows uygulamasını derler ve sınar. "windows-v" ile başlayan bir etiket oluşunca (örnek: windows-v0.3.3)
+# ayrıca zip ve SHA-256 dosyasını o etiketin sürümüne ekler. Android'in kendi dosyası vardır.
+name: Windows
+
+on:
+  push:
+    branches: [main]
+    tags: ['windows-v*']
+    paths: ['Windows/**', 'Ortak/**', '.github/workflows/windows.yml']
+  pull_request:
+    paths: ['Windows/**', 'Ortak/**', '.github/workflows/windows.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Etiket ile sürüm aynı mı
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        run: |
+          $surum = ([xml](Get-Content Windows/PatchCheck.csproj -Raw)).Project.PropertyGroup.Version
+          if ($env:GITHUB_REF_NAME -ne "windows-v$surum") { throw "Etiket $env:GITHUB_REF_NAME, projedeki sürüm $surum" }
+
+      - name: Testler
+        working-directory: Windows/Testler
+        run: dotnet run -c Release
+
+      - name: Derle
+        run: dotnet publish Windows/PatchCheck.csproj -c Release -o yayin -p:DebugType=None -p:DebugSymbols=false
+
+      - name: Zip ve SHA-256
+        shell: pwsh
+        run: |
+          $surum = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME } else { "windows-derleme-$($env:GITHUB_RUN_NUMBER)" }
+          $zip = "PatchCheck-$surum-x64.zip"
+          Copy-Item LICENSE, NOTICE, Windows/README.md, Windows/README.tr.md yayin
+          Compress-Archive -Path yayin\* -DestinationPath $zip
+          $ozet = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
+          "$ozet  $zip" | Out-File -Encoding ascii "$zip.sha256"
+          "ZIP=$zip" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PatchCheck-Windows
+          path: |
+            ${{ env.ZIP }}
+            ${{ env.ZIP }}.sha256
+
+      - name: Sürüme ekle
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            ${{ env.ZIP }}
+            ${{ env.ZIP }}.sha256

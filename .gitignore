@@ -1,0 +1,34 @@
+# Derleme çıktıları
+bin/
+obj/
+*.zip
+!Ortak/sahte-ornekler/**/*.zip
+
+# Android
+.gradle/
+.kotlin/
+build/
+local.properties
+*.apk
+*.aab
+
+# İmza anahtarları, hiçbir koşulda gönderilmez
+*.jks
+*.keystore
+keystore.properties
+
+# Visual Studio ve Rider
+.vs/
+.idea/
+*.user
+*.suo
+
+# Syncthing
+.stfolder/
+.stversions/
+~syncthing~*.tmp
+
+__pycache__/
+
+# Sohbetler arası istek dosyası, yayımlanmaz
+Ortak/ISTEKLER.md

@@ -1,0 +1,414 @@
+{
+  "kuralSurumu": 1,
+  "ornekler": [
+    {
+      "no": "01",
+      "ad": "aynı modül, derleyici, Android ve yama",
+      "rom": "01/rom.zip",
+      "recovery": "01/recovery.img",
+      "beklenen": "Uyar",
+      "renk": "Yesil"
+    },
+    {
+      "no": "02",
+      "ad": "modül sürümü farklı",
+      "rom": "02/rom.zip",
+      "recovery": "02/recovery.img",
+      "beklenen": "YazmaModul",
+      "renk": "Kirmizi"
+    },
+    {
+      "no": "03",
+      "ad": "sürüm aynı, clang farklı",
+      "rom": "03/rom.zip",
+      "recovery": "03/recovery.img",
+      "beklenen": "YazmaDerleyici",
+      "renk": "Kirmizi"
+    },
+    {
+      "no": "04",
+      "ad": "recovery yaması düşük",
+      "rom": "04/rom.zip",
+      "recovery": "04/recovery.img",
+      "beklenen": "CozmezDusuk",
+      "renk": "Sari"
+    },
+    {
+      "no": "05",
+      "ad": "recovery yaması yüksek",
+      "rom": "05/rom.zip",
+      "recovery": "05/recovery.img",
+      "beklenen": "YazmaYuksek",
+      "renk": "Kirmizi"
+    },
+    {
+      "no": "06",
+      "ad": "recovery Android'i düşük",
+      "rom": "06/rom.zip",
+      "recovery": "06/recovery.img",
+      "beklenen": "CozmezDusuk",
+      "renk": "Sari"
+    },
+    {
+      "no": "07",
+      "ad": "recovery Android'i yüksek",
+      "rom": "07/rom.zip",
+      "recovery": "07/recovery.img",
+      "beklenen": "YazmaYuksek",
+      "renk": "Kirmizi"
+    },
+    {
+      "no": "08",
+      "ad": "Android düşük, yama yüksek",
+      "rom": "08/rom.zip",
+      "recovery": "08/recovery.img",
+      "beklenen": "YazmaYuksek",
+      "renk": "Kirmizi"
+    },
+    {
+      "no": "09",
+      "ad": "vendor_boot'ta modül yok: uyar denmez",
+      "rom": "09/rom.zip",
+      "recovery": "09/recovery.img",
+      "beklenen": "Belirsiz",
+      "renk": "Sari"
+    },
+    {
+      "no": "10",
+      "ad": "modülde clang bilgisi yok: uyar denmez",
+      "rom": "10/rom.zip",
+      "recovery": "10/recovery.img",
+      "beklenen": "Belirsiz",
+      "renk": "Sari"
+    },
+    {
+      "no": "11",
+      "ad": "ROM başlığında yama yok: uyar denmez",
+      "rom": "11/boot.img",
+      "recovery": "11/recovery.img",
+      "beklenen": "Belirsiz",
+      "renk": "Sari"
+    },
+    {
+      "no": "12",
+      "ad": "ROM'un kendi imajı",
+      "rom": "12/rom.zip",
+      "recovery": "12/recovery.img",
+      "beklenen": "Uyar",
+      "renk": "Yesil"
+    },
+    {
+      "no": "13",
+      "ad": "modüller aynı, recovery başka: yeşil verilmez",
+      "rom": "13/rom.zip",
+      "recovery": "13/recovery.img",
+      "beklenen": "V4Olculmedi",
+      "renk": "Sari"
+    },
+    {
+      "no": "14",
+      "ad": "modüller farklı derleme, CRC'ler aynı",
+      "rom": "14/rom.zip",
+      "recovery": "14/recovery.img",
+      "beklenen": "V4Olculmedi",
+      "renk": "Sari"
+    },
+    {
+      "no": "15",
+      "ad": "vendor_dlkm modülünün istediği CRC farklı",
+      "rom": "15/rom.zip",
+      "recovery": "15/recovery.img",
+      "beklenen": "YazmaSembol",
+      "renk": "Kirmizi"
+    },
+    {
+      "no": "16",
+      "ad": "çekirdek sembolünün CRC'si farklı",
+      "rom": "16/rom.zip",
+      "recovery": "16/recovery.img",
+      "beklenen": "YazmaSembol",
+      "renk": "Kirmizi"
+    },
+    {
+      "no": "17",
+      "ad": "vendor_dlkm'in istediği sembol imajda yok",
+      "rom": "17/rom.zip",
+      "recovery": "17/recovery.img",
+      "beklenen": "YazmaSembol",
+      "renk": "Kirmizi"
+    },
+    {
+      "no": "18",
+      "ad": "CRC yalnızca sunan modülde yazıyor",
+      "rom": "18/rom.zip",
+      "recovery": "18/recovery.img",
+      "beklenen": "YazmaSembol",
+      "renk": "Kirmizi"
+    },
+    {
+      "no": "19",
+      "ad": "KMI farklı",
+      "rom": "19/rom.zip",
+      "recovery": "19/recovery.img",
+      "beklenen": "YazmaModul",
+      "renk": "Kirmizi"
+    },
+    {
+      "no": "20",
+      "ad": "GKI olmayan çekirdek",
+      "rom": "20/rom.zip",
+      "recovery": "20/recovery.img",
+      "beklenen": "Belirsiz",
+      "renk": "Sari"
+    },
+    {
+      "no": "21",
+      "ad": "yama düşük",
+      "rom": "21/rom.zip",
+      "recovery": "21/recovery.img",
+      "beklenen": "CozmezDusuk",
+      "renk": "Sari"
+    },
+    {
+      "no": "22",
+      "ad": "Android yüksek (ROM sürümü metadata'dan)",
+      "rom": "22/rom.zip",
+      "recovery": "22/recovery.img",
+      "beklenen": "YazmaYuksek",
+      "renk": "Kirmizi"
+    },
+    {
+      "no": "23",
+      "ad": "ayrı recovery parçası okunuyor",
+      "rom": "23/rom.zip",
+      "recovery": "23/recovery.img",
+      "beklenen": "V4Olculmedi",
+      "renk": "Sari"
+    },
+    {
+      "no": "24",
+      "ad": "çıplak boot.img: modüller karşılaştırılamaz",
+      "rom": "24/boot.img",
+      "recovery": "24/recovery.img",
+      "beklenen": "Belirsiz",
+      "renk": "Sari"
+    },
+    {
+      "no": "25",
+      "ad": "aynı Android ve yama",
+      "rom": "25/rom.zip",
+      "recovery": "25/recovery.img",
+      "beklenen": "Uyar",
+      "renk": "Yesil"
+    },
+    {
+      "no": "26",
+      "ad": "düşük yama",
+      "rom": "26/rom.zip",
+      "recovery": "26/recovery.img",
+      "beklenen": "CozmezDusuk",
+      "renk": "Sari"
+    },
+    {
+      "no": "27",
+      "ad": "yüksek yama",
+      "rom": "27/rom.zip",
+      "recovery": "27/recovery.img",
+      "beklenen": "YazmaYuksek",
+      "renk": "Kirmizi"
+    },
+    {
+      "no": "28",
+      "ad": "alt sürüm farklı",
+      "rom": "28/rom.zip",
+      "recovery": "28/recovery.img",
+      "beklenen": "AltSurumFarkli",
+      "renk": "Sari"
+    },
+    {
+      "no": "29",
+      "ad": "fscrypt v1 / v2",
+      "rom": "29/rom.zip",
+      "recovery": "29/recovery.img",
+      "beklenen": "CozmezFscrypt",
+      "renk": "Sari"
+    },
+    {
+      "no": "30",
+      "ad": "ROM şifresiz (none), recovery fscrypt v2",
+      "rom": "30/rom.zip",
+      "recovery": "30/recovery.img",
+      "beklenen": "CozmezFscrypt",
+      "renk": "Sari"
+    },
+    {
+      "no": "31",
+      "ad": "recovery'de /data satırı yok: fscrypt karşılaştırılmaz",
+      "rom": "31/rom.zip",
+      "recovery": "31/recovery.img",
+      "beklenen": "Uyar",
+      "renk": "Yesil"
+    },
+    {
+      "no": "32",
+      "ad": "yer tutucu, beryllium, ROM'un fstab'ı okunamıyor",
+      "rom": "32/rom.zip",
+      "recovery": "32/recovery.img",
+      "beklenen": "YerTutucuOlculmedi",
+      "renk": "Sari"
+    },
+    {
+      "no": "33",
+      "ad": "yer tutucu, ölçülmemiş, metadata şifrelemeli",
+      "rom": "33/rom.zip",
+      "recovery": "33/recovery.img",
+      "beklenen": "YerTutucuOlculmedi",
+      "renk": "Sari"
+    },
+    {
+      "no": "34",
+      "ad": "yer tutucu, ölçülmemiş, metadata şifrelemesiz",
+      "rom": "34/rom.zip",
+      "recovery": "34/recovery.img",
+      "beklenen": "YerTutucuOlculmedi",
+      "renk": "Sari"
+    },
+    {
+      "no": "35",
+      "ad": "yer tutucu, gts7xlwifi",
+      "rom": "35/rom.zip",
+      "recovery": "35/recovery.img",
+      "beklenen": "UyarYerTutucu",
+      "renk": "Yesil"
+    },
+    {
+      "no": "36",
+      "ad": "yer tutucu, beryllium, metadata şifrelemesiz",
+      "rom": "36/rom.zip",
+      "recovery": "36/recovery.img",
+      "beklenen": "UyarYerTutucu",
+      "renk": "Yesil"
+    },
+    {
+      "no": "37",
+      "ad": "yer tutucu, beryllium, metadata şifrelemeli ROM",
+      "rom": "37/rom.zip",
+      "recovery": "37/recovery.img",
+      "beklenen": "YerTutucuOlculmedi",
+      "renk": "Sari"
+    },
+    {
+      "no": "38",
+      "ad": "jackpotlte (Samsung --dt başlığı)",
+      "rom": "38/rom.zip",
+      "recovery": "38/recovery.img",
+      "beklenen": "RomaBagliDegil",
+      "renk": "Yesil"
+    },
+    {
+      "no": "39",
+      "ad": "jackpotlte, ROM seçilmeden",
+      "recovery": "39/recovery.img",
+      "beklenen": "RomaBagliDegil",
+      "renk": "Yesil"
+    },
+    {
+      "no": "40",
+      "ad": "başka cihaz",
+      "rom": "40/rom.zip",
+      "recovery": "40/recovery.img",
+      "beklenen": "YazmaCihaz",
+      "renk": "Kirmizi"
+    },
+    {
+      "no": "41",
+      "ad": "pre-device'ta birden çok ad",
+      "rom": "41/rom.zip",
+      "recovery": "41/recovery.img",
+      "beklenen": "Uyar",
+      "renk": "Yesil"
+    },
+    {
+      "no": "42",
+      "ad": "cihaz okunamıyor, adda da yok",
+      "rom": "42/rom.zip",
+      "recovery": "42/recovery.img",
+      "beklenen": "YazmaCihazBilinmiyor",
+      "renk": "Kirmizi"
+    },
+    {
+      "no": "43",
+      "ad": "cihaz okunamıyor, adda var",
+      "rom": "43/rom.zip",
+      "recovery": "43/OrangeFox-Tucana.img",
+      "beklenen": "Uyar",
+      "renk": "Yesil"
+    },
+    {
+      "no": "44",
+      "ad": "ROM'un kendi vendor_boot'u: generic cihaz adı sayılmıyor",
+      "rom": "44/rom.zip",
+      "recovery": "44/recovery.img",
+      "beklenen": "Uyar",
+      "renk": "Yesil"
+    },
+    {
+      "no": "45",
+      "ad": "çıplak boot.img: cihaz karşılaştırılamıyor, yeşil verilmiyor",
+      "rom": "45/boot.img",
+      "recovery": "45/recovery.img",
+      "beklenen": "Uyar",
+      "renk": "Sari"
+    },
+    {
+      "no": "46",
+      "ad": "jackpotlte recovery, tucana ROM",
+      "rom": "46/rom.zip",
+      "recovery": "46/recovery.img",
+      "beklenen": "YazmaCihaz",
+      "renk": "Kirmizi"
+    },
+    {
+      "no": "47",
+      "ad": "sağlam payload",
+      "rom": "47/payload.bin",
+      "beklenen": "Okunur"
+    },
+    {
+      "no": "48",
+      "ad": "kesik payload",
+      "rom": "48/payload.bin",
+      "beklenen": "Hata"
+    },
+    {
+      "no": "49",
+      "ad": "bir biti bozuk payload",
+      "rom": "49/payload.bin",
+      "beklenen": "Hata"
+    },
+    {
+      "no": "50",
+      "ad": "artımlı paket",
+      "rom": "50/payload.bin",
+      "beklenen": "Hata"
+    },
+    {
+      "no": "51",
+      "ad": "sonu kesik zip",
+      "rom": "51/rom.zip",
+      "beklenen": "Hata"
+    },
+    {
+      "no": "52",
+      "ad": "zip içinde bozuk boot.img",
+      "rom": "52/rom.zip",
+      "beklenen": "Hata"
+    },
+    {
+      "no": "53",
+      "ad": "boot bölümü olmayan payload",
+      "rom": "53/payload.bin",
+      "beklenen": "Hata"
+    }
+  ]
+}
