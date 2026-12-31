@@ -9,6 +9,7 @@ Rule version 2.
 
 - An incomplete or damaged image is now reported as an error. Before, a partly downloaded `recovery.img` or `vendor_boot.img` could get a green verdict, because the parts that are read are at the start of the file. Zip and `payload.bin` packages were already checked. This includes downloads whose missing part is filled with zeros.
 - A recovery whose ramdisk cannot be read no longer gets a green verdict based on its file name.
+- Fixed: the menu text stayed small on a display with 150% scaling.
 
 ## 0.3.3 - 2026-12-31
 

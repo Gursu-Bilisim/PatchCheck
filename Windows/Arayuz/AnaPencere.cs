@@ -105,7 +105,7 @@ namespace PatchCheck.Arayuz
             ana.Controls.Add(kart, 0, 1);
             ana.Controls.Add(alt, 0, 2);
             Controls.Add(ana);
-            var menu = MenuKur();
+            menu = MenuKur();
             Controls.Add(menu);
             MainMenuStrip = menu;
             ResumeLayout(true);
@@ -114,6 +114,7 @@ namespace PatchCheck.Arayuz
             Guncelle();
             Shown += (s, e) =>
             {
+                MenuYazisiniEsitle();
                 try { tablolar = CihazTablolari.Yukle(); }
                 catch (UyumHatasi h)
                 {
@@ -132,6 +133,24 @@ namespace PatchCheck.Arayuz
         };
 
         // ------------------------------------------------------------------ menü
+
+        readonly MenuStrip menu;
+
+        /// <summary>
+        /// Menünün yazısını pencerenin yazısına eşitler. MenuStrip yazısını birincil ekranın ölçeğiyle kurar, pencere başka
+        /// ölçekteki ekranda açılınca ya da oraya taşınınca düzeltmez: %150'de yazı ufak kalıyordu.
+        /// </summary>
+        void MenuYazisiniEsitle()
+        {
+            if (!menu.Font.Equals(Font)) menu.Font = Font;
+        }
+
+        protected override void OnDpiChanged(DpiChangedEventArgs e)
+        {
+            base.OnDpiChanged(e);
+            // Alt denetimler ölçeklerini pencereden sonra değiştirir; eşitleme onların ardından yapılır
+            if (IsHandleCreated) BeginInvoke(new Action(MenuYazisiniEsitle));
+        }
 
         MenuStrip MenuKur()
         {
