@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Windows uygulamasının renkleri (Windows/Arayuz/Tema.cs) -->
+<resources>
+    <color name="zemin">#F6F7F8</color>
+    <color name="kart">#FFFFFF</color>
+    <color name="kenar">#C8CDD2</color>
+    <color name="metin">#1C2024</color>
+    <color name="sonuk_metin">#586068</color>
+    <color name="vurgu">#00796B</color>
+    <color name="vurgu_ustu">#FFFFFF</color>
+    <color name="hata_metni">#B71C1C</color>
+    <color name="yesil">#2E7D32</color>
+    <color name="sari">#C88200</color>
+    <color name="kirmizi">#C62828</color>
+    <color name="isaret">#FFFFFF</color>
+    <color name="simge_zemin">#00796B</color>
+</resources>

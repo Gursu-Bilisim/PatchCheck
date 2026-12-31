@@ -9,7 +9,7 @@ flaşlamaz.
 | Klasör | İçeriği |
 |---|---|
 | [`Windows`](Windows/README.tr.md) | Windows uygulaması (C#, .NET 10): kullanım, derleme, sınırlar |
-| `Android` | Android uygulaması, henüz başlamadı |
+| [`Android`](Android/README.tr.md) | Android uygulaması (Java, Android 8.0 ve sonrası): kullanım, derleme, imza |
 | [`Ortak`](Ortak/KURALLAR.md) | İki uygulamanın ortak kuralları, cihaz tabloları ve test örnekleri |
 
 İki uygulama aynı dosya çiftine aynı hükmü verir. Kurallar numaralıdır; raporda kural sürümü yazar.

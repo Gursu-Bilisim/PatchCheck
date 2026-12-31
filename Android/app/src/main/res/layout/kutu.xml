@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Kart"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    android:paddingStart="16dp"
+    android:paddingTop="12dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="8dp">
+
+    <TextView
+        android:id="@+id/rol"
+        style="@style/Sonuk"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-medium" />
+
+    <TextView
+        android:id="@+id/dosya"
+        style="@style/Govde"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:ellipsize="end"
+        android:maxLines="3" />
+
+    <TextView
+        android:id="@+id/bilgi"
+        style="@style/Sonuk"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp" />
+
+    <!-- Yalnız ROM kutusunda: paketteki imajları kaydetme -->
+    <LinearLayout
+        android:id="@+id/imajlar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="-8dp"
+        android:layout_marginTop="4dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/kayit_durumu"
+            style="@style/Govde"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="8dp"
+            android:paddingEnd="0dp" />
+
+        <ProgressBar
+            android:id="@+id/kayit_ilerlemesi"
+            style="@android:style/Widget.Material.ProgressBar.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:max="100" />
+
+        <Button
+            android:id="@+id/imaj_kaydet"
+            style="@style/Dugme" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="end"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/kaldir"
+            style="@style/Dugme"
+            android:text="@string/kaldir" />
+
+        <Button
+            android:id="@+id/degistir"
+            style="@style/Dugme"
+            android:text="@string/degistir" />
+
+        <Button
+            android:id="@+id/sec"
+            style="@style/Dugme.Dolu"
+            android:text="@string/sec" />
+    </LinearLayout>
+</LinearLayout>

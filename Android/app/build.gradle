@@ -1,0 +1,100 @@
+plugins {
+    id 'com.android.application'
+}
+
+// DERLE.bat çıktıları ASCII bir yola alır: Gradle test sürecinin sınıf yolunu UTF-8 yazar, java.exe ise Windows'un kod
+// sayfasıyla okur; yolda Türkçe harf varsa sınıflar bulunamaz.
+def derlemeKlasoru = providers.gradleProperty('derlemeKlasoru').orNull
+if (derlemeKlasoru) layout.buildDirectory = file(derlemeKlasoru)
+
+// Cihaz tabloları iki uygulamada ortaktır ve APK'ya olduğu gibi girer. Kopya her derlemede yenilenir, depoya girmez.
+def cihazlar = rootProject.file('../Ortak/cihazlar.json')
+if (!cihazlar.exists()) throw new GradleException("$cihazlar bulunamadı: Android klasörü, Ortak klasörüyle yan yana durmalı")
+copy {
+    from cihazlar
+    from(rootProject.file('NOTICE')) { rename { 'NOTICE.txt' } }
+    into file('uretilen/assets')
+}
+
+android {
+    namespace = 'com.gursubilisim.patchcheck'
+    compileSdk = 35
+
+    defaultConfig {
+        applicationId = 'com.gursubilisim.patchcheck'
+        minSdk = 26
+        targetSdk = 35
+        versionCode = 1
+        versionName = '0.1.0'
+    }
+
+    sourceSets {
+        main.assets.srcDir 'uretilen/assets'
+    }
+
+    buildFeatures {
+        buildConfig = true
+    }
+
+    // Android 13+ sistem ayarlarındaki uygulama dili listesi çevirilerden üretilir
+    androidResources {
+        generateLocaleConfig = true
+    }
+
+    // Yayın anahtarı: bu klasördeki patchcheck-release.jks, parolası PATCHCHECK_SIGNING_PASSWORD ortam değişkeninde.
+    // Yerelde IMZA_ANAHTARI.bat kurar, GitHub'da android.yml Secrets'tan yazar. İkisi de yoksa yayın sürümü imzasız kalır.
+    signingConfigs {
+        yayin {
+            def anahtar = rootProject.file('patchcheck-release.jks')
+            def parola = System.getenv('PATCHCHECK_SIGNING_PASSWORD')
+            if (anahtar.exists() && parola) {
+                storeFile = anahtar
+                storePassword = parola
+                keyAlias = 'patchcheck'
+                keyPassword = parola
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled = false
+            if (signingConfigs.yayin.storeFile != null) {
+                signingConfig = signingConfigs.yayin
+            }
+        }
+    }
+
+    packaging {
+        resources {
+            excludes += ['META-INF/versions/**', 'META-INF/maven/**', 'META-INF/DEPENDENCIES']
+        }
+    }
+
+    lint {
+        // InvalidPackage: Commons Lang'in kullanmadığımız sınıfları java.beans ister.
+        // Yarım çeviriler derlemeyi durdurmasın; eksik dizeler İngilizce görünür. Uygulama Play'de dağıtılmıyor.
+        disable.addAll(['InvalidPackage', 'MissingTranslation', 'ExpiredTargetSdkVersion'])
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+// Testler bu klasörleri doğrudan okur; değişince yeniden çalışmalı
+tasks.withType(Test).configureEach {
+    inputs.dir(rootProject.file('../Ortak')).withPropertyName('ortak').withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.dir('src/main/res').withPropertyName('metinler').withPathSensitivity(PathSensitivity.RELATIVE)
+    testLogging {
+        events 'failed'
+        exceptionFormat = 'full'
+    }
+}
+
+dependencies {
+    implementation 'org.apache.commons:commons-compress:1.28.0'
+    implementation 'org.tukaani:xz:1.12'
+    testImplementation 'junit:junit:4.13.2'
+}

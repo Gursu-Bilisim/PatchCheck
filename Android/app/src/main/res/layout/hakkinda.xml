@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- Logonun zemini beyaz ve saydam değil -->
+        <ImageView
+            android:layout_width="180dp"
+            android:layout_height="126dp"
+            android:background="@drawable/beyaz_kart"
+            android:contentDescription="Gürsu Bilişim"
+            android:padding="8dp"
+            android:src="@drawable/gursu_bilisim" />
+
+        <TextView
+            style="@style/Baslik"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/uygulama_ad" />
+
+        <TextView
+            android:id="@+id/surum"
+            style="@style/Sonuk"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            style="@style/Govde"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center_horizontal"
+            android:text="@string/aciklama" />
+
+        <Button
+            android:id="@+id/kaynak_kod"
+            style="@style/Dugme"
+            android:layout_marginTop="8dp"
+            android:text="@string/kaynak_kod" />
+
+        <Button
+            android:id="@+id/surumler"
+            style="@style/Dugme"
+            android:text="@string/surumler" />
+
+        <Button
+            android:id="@+id/sorun_bildir"
+            style="@style/Dugme"
+            android:text="@string/sorun_bildir" />
+
+        <TextView
+            style="@style/Sonuk"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center_horizontal"
+            android:text="@string/hakkinda_lisans" />
+
+        <TextView
+            style="@style/Sonuk"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center_horizontal"
+            android:text="@string/hakkinda_kitapliklar" />
+    </LinearLayout>
+</ScrollView>

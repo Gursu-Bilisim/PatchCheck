@@ -1,0 +1,18 @@
+.gradle/
+.idea/
+.kotlin/
+build/
+app/build/
+local.properties
+*.apk
+*.iml
+
+# app/build.gradle'ın Ortak'tan kopyaladığı dosyalar
+app/uretilen/
+
+# Yerel Gradle dağıtımı
+gradle/wrapper/*.zip
+
+# Yayın imza anahtarı: depoya asla girmez (GitHub'da yalnızca Secrets)
+*.jks
+*.keystore

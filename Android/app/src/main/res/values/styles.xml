@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Tema" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/zemin</item>
+        <item name="android:statusBarColor">@color/zemin</item>
+        <item name="android:navigationBarColor">#FF000000</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:colorAccent">@color/vurgu</item>
+        <item name="android:textColorPrimary">@color/metin</item>
+        <item name="android:textColorSecondary">@color/sonuk_metin</item>
+    </style>
+
+    <style name="Baslik">
+        <item name="android:textColor">@color/metin</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="Govde">
+        <item name="android:textColor">@color/metin</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:lineSpacingExtra">3sp</item>
+    </style>
+
+    <style name="Sonuk" parent="Govde">
+        <item name="android:textColor">@color/sonuk_metin</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="Kart">
+        <item name="android:background">@drawable/kart</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <style name="Dugme" parent="android:Widget.Material.Button.Borderless.Colored">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/vurgu</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <style name="Dugme.Dolu">
+        <item name="android:background">@drawable/dolu_dugme</item>
+        <item name="android:paddingStart">24dp</item>
+        <item name="android:paddingEnd">24dp</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:textColor">@color/vurgu_ustu</item>
+    </style>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="zemin">#202020</color>
+    <color name="kart">#2B2B2B</color>
+    <color name="kenar">#545454</color>
+    <color name="metin">#F2F2F2</color>
+    <color name="sonuk_metin">#B2B2B2</color>
+    <color name="vurgu">#4DB6AC</color>
+    <color name="vurgu_ustu">#00201C</color>
+    <color name="hata_metni">#FF8A80</color>
+    <color name="yesil">#4CAF50</color>
+    <color name="sari">#FFC107</color>
+    <color name="kirmizi">#EF5350</color>
+    <color name="isaret">#000000</color>
+</resources>

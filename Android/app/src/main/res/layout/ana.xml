@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/kok"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <!-- Tablette satırlar uzamasın: genişliği AnaEtkinlik sınırlar -->
+        <LinearLayout
+            android:id="@+id/govde"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="24dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/Baslik"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/uygulama_ad"
+                    android:textSize="22sp" />
+
+                <ImageButton
+                    android:id="@+id/hakkinda"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="-12dp"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/hakkinda"
+                    android:src="@drawable/bilgi" />
+            </LinearLayout>
+
+            <include
+                android:id="@+id/rom_kutusu"
+                layout="@layout/kutu" />
+
+            <include
+                android:id="@+id/recovery_kutusu"
+                layout="@layout/kutu" />
+
+            <LinearLayout
+                style="@style/Kart"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <View
+                    android:id="@+id/serit"
+                    android:layout_width="match_parent"
+                    android:layout_height="6dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:id="@+id/isaret"
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:layout_marginEnd="12dp" />
+
+                        <TextView
+                            android:id="@+id/baslik"
+                            style="@style/Baslik"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center_vertical"
+                            android:layout_weight="1"
+                            android:accessibilityLiveRegion="polite" />
+                    </LinearLayout>
+
+                    <ProgressBar
+                        android:id="@+id/ilerleme"
+                        style="@android:style/Widget.Material.ProgressBar.Horizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:indeterminate="true" />
+
+                    <!-- Gerekçeler ve notlar -->
+                    <LinearLayout
+                        android:id="@+id/yazilar"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+
+                    <LinearLayout
+                        android:id="@+id/hukum_dugmeleri"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="-8dp"
+                        android:layout_marginTop="8dp"
+                        android:orientation="vertical">
+
+                        <Button
+                            android:id="@+id/ayrinti"
+                            style="@style/Dugme" />
+
+                        <LinearLayout
+                            android:id="@+id/tablo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="0dp"
+                            android:paddingBottom="8dp" />
+
+                        <Button
+                            android:id="@+id/kopyala"
+                            style="@style/Dugme"
+                            android:text="@string/raporu_kopyala" />
+
+                        <Button
+                            android:id="@+id/paylas"
+                            style="@style/Dugme"
+                            android:text="@string/raporu_paylas" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+</ScrollView>

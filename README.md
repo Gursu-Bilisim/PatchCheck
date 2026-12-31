@@ -9,7 +9,7 @@ anything.
 | Folder | Contents |
 |---|---|
 | [`Windows`](Windows/README.md) | Windows app (C#, .NET 10): use, build, limits |
-| `Android` | Android app, not started yet |
+| [`Android`](Android/README.md) | Android app (Java, Android 8.0 and later): use, build, signing |
 | [`Ortak`](Ortak/KURALLAR.md) | Shared rules (in Turkish), device tables and test files for both apps |
 
 Both apps give the same verdict for the same pair of files. The rules are numbered, and the report names the

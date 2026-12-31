@@ -1,0 +1,15 @@
+PatchCheck for Android
+Copyright 2026 Gürsu Bilişim
+
+This app includes:
+
+Apache Commons Compress, Copyright 2002-2025 The Apache Software Foundation
+Apache Commons IO, Copyright 2002-2025 The Apache Software Foundation
+Apache Commons Lang, Copyright 2001-2025 The Apache Software Foundation
+Apache Commons Codec, Copyright 2002-2025 The Apache Software Foundation
+
+These products include software developed at
+The Apache Software Foundation (https://www.apache.org/),
+licensed under the Apache License 2.0.
+
+XZ for Java (https://tukaani.org/xz/java.html), licensed under 0BSD.
