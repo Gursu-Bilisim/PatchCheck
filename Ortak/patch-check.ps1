@@ -87,6 +87,7 @@ public static class FoxUnpack3 {
       Buffer.BlockCopy(src, ip, dst, op, lit); ip += lit; op += lit;
       if (ip >= end) break;
       int off = src[ip] | (src[ip + 1] << 8); ip += 2;
+      if (off == 0) throw new Exception("LZ4: zero offset");
       int ml = token & 15;
       if (ml == 15) { int b; do { b = src[ip++]; ml += b; } while (b == 255); }
       ml += 4;

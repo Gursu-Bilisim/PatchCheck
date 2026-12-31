@@ -7,7 +7,8 @@ Release tags are `windows-v<version>`. The rule version is the number at the top
 
 Rule version 2.
 
-- An incomplete or damaged image is now reported as an error. Before, a partly downloaded `recovery.img` or `vendor_boot.img` could get a green verdict, because the parts that are read are at the start of the file. Zip and `payload.bin` packages were already checked.
+- An incomplete or damaged image is now reported as an error. Before, a partly downloaded `recovery.img` or `vendor_boot.img` could get a green verdict, because the parts that are read are at the start of the file. Zip and `payload.bin` packages were already checked. This includes downloads whose missing part is filled with zeros.
+- A recovery whose ramdisk cannot be read no longer gets a green verdict based on its file name.
 
 ## 0.3.3 - 2026-12-31
 

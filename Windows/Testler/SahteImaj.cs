@@ -72,6 +72,8 @@ namespace PatchCheck.Testler
             return yarim ? s[..^40] : s;
         }
 
+        static void Dolu(byte[] d, int bas, int boy) { for (int i = 0; i < boy; i++) d[bas + i] = 0xD7; }
+
         /// <summary>Sıkıştırılmamış tek bloklu LZ4 frame (blok ve içerik özeti yok).</summary>
         public static byte[] Lz4Frame(byte[] d)
         {
@@ -94,6 +96,7 @@ namespace PatchCheck.Testler
             int son = baslik > 4 ? (int)baslik : dtb;
             byte[] d = new byte[S + Yuvarla(k.Length, S) + Yuvarla(r.Length, S) + Yuvarla(son, S)];
             if (baslik == 2) U32(d, 1648, (uint)dtb);
+            if (son > 0) Dolu(d, d.Length - Yuvarla(son, S), son);
             Encoding.ASCII.GetBytes("ANDROID!").CopyTo(d, 0);
             U32(d, 8, (uint)k.Length); U32(d, 16, (uint)r.Length); U32(d, 36, S); U32(d, 40, baslik); U32(d, 44, OsSurumu(android, yama));
             k.CopyTo(d, S);
@@ -123,6 +126,7 @@ namespace PatchCheck.Testler
             byte[] r = (paketle ?? Gzip)(Cpio(l.ToArray()));
             byte[] d = new byte[4096 + Yuvarla(r.Length, 4096) + Yuvarla(dtb, 4096)];
             U32(d, 2100, (uint)dtb);
+            Dolu(d, d.Length - Yuvarla(dtb, 4096), dtb);
             Encoding.ASCII.GetBytes("VNDRBOOT").CopyTo(d, 0);
             U32(d, 8, baslik); U32(d, 12, 4096); U32(d, 24, (uint)r.Length); U32(d, 2096, 2112);
             r.CopyTo(d, 4096);
@@ -210,6 +214,8 @@ namespace PatchCheck.Testler
             int bas = Yuvarla(2128, S), tablo = bas + Yuvarla(ram, S) + S;
             byte[] d = new byte[tablo + S + Yuvarla(bootconfig, S)];
             U32(d, 2124, (uint)bootconfig);
+            Dolu(d, tablo + S, bootconfig);
+            Dolu(d, tablo - S, 16);   // DTB
             Encoding.ASCII.GetBytes("VNDRBOOT").CopyTo(d, 0);
             U32(d, 8, 4); U32(d, 12, S); U32(d, 24, (uint)ram); U32(d, 2096, 2128); U32(d, 2100, 16);
             U32(d, 2112, (uint)p.Count * 108); U32(d, 2116, (uint)p.Count); U32(d, 2120, 108);

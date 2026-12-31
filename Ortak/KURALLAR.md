@@ -78,8 +78,9 @@ Dosya okunamıyorsa hüküm verilmez, hata gösterilir (`beklenen.json`'da `Hata
    5. Android ve yama: yüksekse `YazmaYuksek`, düşükse `CozmezDusuk`, kalanı (aynı, alt sürüm farklı,
       bilinmiyor) `V4Olculmedi`.
 5. **`recovery` bölümü** (başlık `ANDROID!`): ikisinde de `/data` satırı okunmuş ve fscrypt değerleri farklıysa
-   `CozmezFscrypt`; Android ve yama aynıysa `Uyar`; yama yılı 2099 ve sonrasıysa yer tutucu kuralı; kalanı
-   Android ve yama.
+   `CozmezFscrypt`; Android ve yama aynıysa recovery'nin ramdisk'i okunduysa `Uyar`, okunmadıysa `Belirsiz`; yama yılı
+   2099 ve sonrasıysa yer tutucu kuralı; kalanı Android ve yama. Ramdisk, sıkıştırması tanınmıyorsa, boyu 0 ise ya da
+   başlık v3 ve sonrasıysa okunmamış sayılır: cihaz o zaman yalnız dosya adından biliniyordur, yeşil verilmez.
 
 **Android ve yama.** Yama ay olarak (`2026-10`), sürüm eşitlikte `a.b.c`, yüksek ve düşükte yalnız `a` olarak
 karşılaştırılır. Bir tarafta sürüm ya da yama yoksa `Belirsiz`. İkisi de aynıysa uyar.
@@ -114,22 +115,32 @@ değerlerden önce gelir: okunan bölümler dosyanın başında durduğu için s
    - `ANDROID!` v3 ve v4, sayfa 4096: çekirdek (8), ramdisk (12), imza (1580, v4).
    - `VNDRBOOT`, sayfa ofset 12, ilk bölüm sayfaya yuvarlanmış başlıktan sonra: ramdisk (24), DTB (2100), v4'te parça
      tablosu (2112) ve bootconfig (2124).
-2. **Ramdisk açılamıyor.** Tanınan sıkıştırmada çözücü hata veriyor. Çözücü bölümün bittiği yerden ötesini okumamalı:
-   sonraki dolguyu okursa yarım bir LZ4 bloğunu tam sanar. v3 ve v4 `ANDROID!` ramdisk'i açılmaz.
-3. **Ramdisk yarıda bitiyor.** Açılan veri 110 bayttan (bir cpio kaydının başlığı) kısaysa, sıkıştırma tanınsın tanınmasın,
+2. **Bir bölüm baştan sona sıfır.** Bazı indiriciler dosyanın yerini baştan ayırır; yarıda kalan indirmede boy tamdır, eksik yer
+   sıfırdır. 1. maddedeki bölümlerden biri yalnız 0 baytlarından oluşuyorsa imaj eksiktir. Tek
+   ayrık durum `ANDROID!` v4'ün imza alanıdır: imzasız derlemede sıfır olabilir, yalnız dosyaya sığmasına bakılır.
+3. **Ramdisk açılamıyor.** Tanınan sıkıştırmada çözücü hata veriyor. Çözücü bölümün bittiği yerden ötesini okumamalı:
+   sonraki dolguyu okursa yarım bir LZ4 bloğunu tam sanar. LZ4'te 0 uzaklığı geçersizdir, hata sayılır. `vendor_boot`'ta
+   açılan veri cpio değilse de (v4'te herhangi bir parça) açılamamış sayılır. v3 ve v4 `ANDROID!` ramdisk'i açılmaz.
+4. **Ramdisk yarıda bitiyor.** Açılan veri 110 bayttan (bir cpio kaydının başlığı) kısaysa, sıkıştırma tanınsın tanınmasın,
    yarımdır. Uzunsa ve cpio ile (`07070`) başlıyorsa `TRAILER!!!` kaydına ulaşılmalıdır; kayıt dosyanın sonunu aşıyorsa,
    sıradaki kayıt `07070` ile başlamıyorsa ya da veri bitiyorsa yarımdır. v4'te her parça için ayrı bakılır. Arşiv bu yüzden
    sonuna kadar gezilir, aranan dosyalar bulununca durulmaz.
 
 Hata sayılmayanlar: son bölümden sonraki dolgunun eksik olması (imaj onsuz da tamdır, bazı araçlar yazmaz), en az
-110 bayt olup cpio ile başlamayan ramdisk (tanınmayan sıkıştırma) ve çekirdeğin açılamaması (sürümü bilinmiyor sayılır).
+110 bayt olup cpio ile başlamayan `ANDROID!` ramdisk'i (tanınmayan sıkıştırma; "Hüküm sırası" 5) ve çekirdeğin açılamaması (sürümü bilinmiyor sayılır).
 
 LZ4 legacy çözücüsü sığmayan blokta durur, hata vermez. Çekirdeğin sonunda açılmış boyu yazan 4 bayt da böyle görünür, bu
-yüzden blok yürüyüşüne ayrı bir hata konmadı; yarım ramdisk'i 3. madde yakalar. Bazı gzip kitaplıkları da kesik akışta
+yüzden blok yürüyüşüne ayrı bir hata konmadı; yarım ramdisk'i 4. madde yakalar. Bazı gzip kitaplıkları da kesik akışta
 hata vermez (.NET), bazıları verir (Java); iki yol da `Hata`'dır.
 
+Bilinen sınırlar, bilerek bırakıldı:
+- Sıfırlar en son bölümün içinde başlıyorsa (çoğunlukla DTB, imajın %0,3 ile %3'ü) görülmez. Sağlam imajlarda da bölüm sonunda sıfır
+  bulunur (ölçülen en çok 45420 bayt, çekirdekte), kesin bir eşik yoktur.
+- Boyu tam, içeriği değişmiş dosya (çekirdek, DTB, LZ4 ramdisk'in içindeki bir dosya) görülmez: LZ4 legacy'de ve başlıkta
+  güvenilir bir özet yoktur. gzip'in kendi özeti olduğu için orada görülür.
+
 Ölçüm (31.12.2026): elde olan ROM, recovery ve yedeklerdeki birbirinden farklı 96 imajda (v0-v4, Samsung DT, gzip, LZMA, LZ4 legacy)
-bölümlerin hepsi dosyaya sığıyor, açılan ramdisk'lerin hepsi `TRAILER!!!` ile bitiyor. Denetimsiz sürüm, %20'sinde kesilen
+bölümlerin hepsi dosyaya sığıyor, hiçbiri baştan sona sıfır değil, açılan ramdisk'lerin hepsi `TRAILER!!!` ile bitiyor. Denetimsiz sürüm, %20'sinde kesilen
 `OrangeFox-tucana-v2026.11.09` imajına `Uyar` veriyordu; şimdi %79'a kadar `Hata`, son bölümün bittiği yerden sonra `Uyar`.
 
 ## Dosyalardan okunanlar

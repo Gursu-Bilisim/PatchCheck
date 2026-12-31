@@ -582,6 +582,108 @@
       "rom": "77/rom.zip",
       "recovery": "77/OrangeFox-Tucana.img",
       "beklenen": "Hata"
+    },
+    {
+      "no": "78",
+      "ad": "recovery ramdisk'ten başlayarak sıfır",
+      "rom": "78/rom.zip",
+      "recovery": "78/OrangeFox-Tucana.img",
+      "beklenen": "Hata"
+    },
+    {
+      "no": "79",
+      "ad": "recovery ramdisk'in içinden başlayarak sıfır",
+      "rom": "79/rom.zip",
+      "recovery": "79/OrangeFox-Tucana.img",
+      "beklenen": "Hata"
+    },
+    {
+      "no": "80",
+      "ad": "recovery'nin yalnız DTB'si sıfır",
+      "rom": "80/rom.zip",
+      "recovery": "80/OrangeFox-Tucana.img",
+      "beklenen": "Hata"
+    },
+    {
+      "no": "81",
+      "ad": "vendor_boot v3'ün DTB'si sıfır",
+      "rom": "81/rom.zip",
+      "recovery": "81/recovery.img",
+      "beklenen": "Hata"
+    },
+    {
+      "no": "82",
+      "ad": "vendor_boot v4'ün bootconfig'i sıfır",
+      "rom": "82/rom.zip",
+      "recovery": "82/recovery.img",
+      "beklenen": "Hata"
+    },
+    {
+      "no": "83",
+      "ad": "vendor_boot v4'ün modül parçası sıfır",
+      "rom": "83/rom.zip",
+      "recovery": "83/recovery.img",
+      "beklenen": "Hata"
+    },
+    {
+      "no": "84",
+      "ad": "ROM'un çıplak boot.img'sinin çekirdeği sıfır",
+      "rom": "84/boot.img",
+      "beklenen": "Hata"
+    },
+    {
+      "no": "85",
+      "ad": "boot v4'ün imza alanı sıfır: eksik sayılmaz",
+      "rom": "85/boot.img",
+      "recovery": "85/recovery.img",
+      "beklenen": "Belirsiz",
+      "renk": "Sari"
+    },
+    {
+      "no": "86",
+      "ad": "boot v4'ün imza alanında kesik",
+      "rom": "86/boot.img",
+      "recovery": "86/recovery.img",
+      "beklenen": "Hata"
+    },
+    {
+      "no": "87",
+      "ad": "LZ4: dolgu eşleşmeyle yazılmış",
+      "rom": "87/rom.zip",
+      "recovery": "87/OrangeFox-Tucana.img",
+      "beklenen": "Uyar",
+      "renk": "Yesil"
+    },
+    {
+      "no": "88",
+      "ad": "LZ4: uzaklık 0",
+      "rom": "88/rom.zip",
+      "recovery": "88/OrangeFox-Tucana.img",
+      "beklenen": "Hata"
+    },
+    {
+      "no": "89",
+      "ad": "ramdisk'in sıkıştırması tanınmıyor",
+      "rom": "89/rom.zip",
+      "recovery": "89/OrangeFox-Tucana.img",
+      "beklenen": "Belirsiz",
+      "renk": "Sari"
+    },
+    {
+      "no": "90",
+      "ad": "ramdisk'in sıkıştırması tanınmıyor, yama yüksek",
+      "rom": "90/rom.zip",
+      "recovery": "90/OrangeFox-Tucana.img",
+      "beklenen": "YazmaYuksek",
+      "renk": "Kirmizi"
+    },
+    {
+      "no": "91",
+      "ad": "ramdisk'in sıkıştırması tanınmıyor, cihaz dosya adında yok",
+      "rom": "91/rom.zip",
+      "recovery": "91/recovery.img",
+      "beklenen": "YazmaCihazBilinmiyor",
+      "renk": "Kirmizi"
     }
   ]
 }

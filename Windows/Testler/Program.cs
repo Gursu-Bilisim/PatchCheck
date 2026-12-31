@@ -493,6 +493,33 @@ namespace PatchCheck.Testler
             var dolgulu = arsivi.Concat(new byte[512]).ToArray();
             Denetle("LZ4 frame ramdisk", HukumKodu.Uyar, HukumAl(rom, V2(SahteImaj.Lz4Frame(dolgulu)), FOX).Kod);
             Hatali("LZ4 frame: blok ramdisk'in sonunu aşıyor", null, rom, V2(SahteImaj.Lz4Frame(dolgulu)[..^60]), FOX);
+
+            // Yeri baştan ayrılmış yarım indirme: boy tam, eksik yer sıfır
+            string sifir = Dil.M("The image is incomplete: a part of it holds only zeros. Download it again.");
+            byte[] Sifirla(byte[] d, int bas) { var y = (byte[])d.Clone(); Array.Clear(y, bas, y.Length - bas); return y; }
+            Hatali("recovery ramdisk'ten başlayarak sıfır", sifir, rom, Sifirla(V2(), 8192), FOX);
+            Hatali("recovery ramdisk'in içinden başlayarak sıfır", null, rom, Sifirla(V2(), 8192 + 300), FOX);
+            Hatali("recovery'nin yalnız DTB'si sıfır", sifir, rom, Sifirla(dtbli, dtbli.Length - 8192), FOX);
+            Hatali("vendor_boot v3'ün DTB'si sıfır", sifir, BrambleRom(), Sifirla(vb, vb.Length - 8192));
+            Hatali("vendor_boot v4'ün bootconfig'i sıfır", sifir, v4rom, Sifirla(v4, v4.Length - 2048));
+            Hatali("vendor_boot v4'ün modül parçası sıfır", null, v4rom, SahteImaj.VendorBootV4("oriole", "17", "2026-12-01", mod, modulPaketi: x => new byte[600]));
+            Hatali("ROM'un çıplak boot.img'sinin çekirdeği sıfır", sifir, Sifirla(SahteImaj.BootV3("17", "2026-10", CEKIRDEK, "22.0.2"), 4096), null);
+            byte[] imzali = SahteImaj.BootV3(null, null, GKI, "17.0.2", 4).Concat(new byte[4096]).ToArray();
+            BitConverter.GetBytes(4096u).CopyTo(imzali, 1580);
+            Denetle("boot v4'ün imza alanı sıfır: eksik sayılmaz", HukumKodu.Belirsiz, HukumAl(imzali, v4).Kod);
+            Hatali("boot v4'ün imza alanında kesik", yarim, Kes(imzali, imzali.Length - 100), v4);
+            // TRAILER'dan sonraki dolgu eşleşmeyle yazılmış; sıfırlanınca uzaklık 0 olur, LZ4'te geçersizdir
+            byte[] lz = SahteImaj.Lz4Legacy(arsivi, arsivi.Length), kuyruk = { 1, 0, 0x50, 0, 0, 0, 0, 0 };   // uzaklık 1, sonra 5 düz bayt
+            byte[] Lz(byte[] k) { var y = lz.Concat(k).ToArray(); BitConverter.GetBytes((uint)(y.Length - 8)).CopyTo(y, 4); return y; }
+            Denetle("LZ4: dolgu eşleşmeyle yazılmış", HukumKodu.Uyar, HukumAl(rom, V2(Lz(kuyruk)), FOX).Kod);
+            Hatali("LZ4: uzaklık 0", null, rom, V2(Lz(new byte[] { 0, 0, 0x50, 0, 0, 0, 0, 0 })), FOX);
+
+            // Ramdisk okunamıyorsa yeşil verilmez; dosya sağlam olabileceği için hata da denmez
+            byte[] bilinmeyen = new byte[] { 0x28, 0xB5, 0x2F, 0xFD }.Concat(Enumerable.Range(0, 300).Select(x => (byte)(x * 37 + 11))).ToArray();
+            Denetle("ramdisk'in sıkıştırması tanınmıyor", HukumKodu.Belirsiz, HukumAl(rom, V2(bilinmeyen), FOX).Kod);
+            Denetle("ramdisk'in sıkıştırması tanınmıyor, yama yüksek", HukumKodu.YazmaYuksek,
+                HukumAl(AOnlyRom("tucana", "16", "2026-09", FSTAB_V2), V2(bilinmeyen), FOX).Kod);
+            Denetle("ramdisk'in sıkıştırması tanınmıyor, cihaz dosya adında yok", HukumKodu.YazmaCihazBilinmiyor, HukumAl(rom, V2(bilinmeyen)).Kod);
         }
 
         static void Ceviri()

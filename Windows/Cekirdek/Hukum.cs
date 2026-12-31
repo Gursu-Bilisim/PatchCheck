@@ -304,6 +304,9 @@ namespace PatchCheck.Cekirdek
             var sifre = SifreKarari(rom, rec);
             if (sifre.Kod == HukumKodu.Uyar)
             {
+                // Android ve yama başlıktan okunur. Ramdisk okunamadıysa cihaz yalnız dosya adından biliniyordur: yeşil verilmez
+                if (!r.RamdiskOkundu)
+                    return Belirsiz(Dil.M("The Android version and patch match, but the ramdisk of the recovery could not be read. Its device and encryption settings are unknown."));
                 var u = Yeni(HukumKodu.Uyar, Renk.Yesil, Dil.M("This image fits this ROM."));
                 u.Gerekceler.Add(sifre.Neden);
                 return u;

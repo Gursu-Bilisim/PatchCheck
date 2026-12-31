@@ -1,6 +1,6 @@
 // patch-check.ps1 betiğindeki "FoxUnpack3" bloğu, olduğu gibi. Burada düzeltme yapmayın: önce betikte
 // düzeltip ölçün, sonra bloğu yeniden buraya alın. Betik SHA-256:
-// 8e0425dfb1627e69443032d202643553ddb4ad35e68729b5867ffde8f8416189
+// c41cffcb2161f5009040436a1a84426673b79aeb4953e8739a7ad58286a5ccf7
 
 using System;
 using System.IO;
@@ -20,6 +20,7 @@ public static class FoxUnpack3 {
       Buffer.BlockCopy(src, ip, dst, op, lit); ip += lit; op += lit;
       if (ip >= end) break;
       int off = src[ip] | (src[ip + 1] << 8); ip += 2;
+      if (off == 0) throw new Exception("LZ4: zero offset");
       int ml = token & 15;
       if (ml == 15) { int b; do { b = src[ip++]; ml += b; } while (b == 255); }
       ml += 4;

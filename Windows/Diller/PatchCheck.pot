@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PatchCheck\n"
-"POT-Creation-Date: 2026-12-31 06:04+0000\n"
+"POT-Creation-Date: 2026-12-31 06:51+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -255,7 +255,7 @@ msgid "Images in the package"
 msgstr ""
 
 #: Arayuz/ImajSecForm.cs:51
-#: Cekirdek/Hukum.cs:401
+#: Cekirdek/Hukum.cs:404
 msgid "Image"
 msgstr ""
 
@@ -479,7 +479,7 @@ msgstr ""
 
 #: Cekirdek/Hukum.cs:202
 #: Cekirdek/Hukum.cs:258
-#: Cekirdek/Hukum.cs:339
+#: Cekirdek/Hukum.cs:342
 msgid "Do not flash: with this image the ROM may no longer be able to unlock /data."
 msgstr ""
 
@@ -575,179 +575,187 @@ msgstr ""
 msgid "The ROM encrypts /data with fscrypt {0}, the recovery's fstab says {1}. Use a recovery whose fstab matches the ROM's /data line."
 msgstr ""
 
-#: Cekirdek/Hukum.cs:307
-#: Cekirdek/Hukum.cs:319
+#: Cekirdek/Hukum.cs:309
+msgid "The Android version and patch match, but the ramdisk of the recovery could not be read. Its device and encryption settings are unknown."
+msgstr ""
+
+#: Cekirdek/Hukum.cs:310
+#: Cekirdek/Hukum.cs:322
 msgid "This image fits this ROM."
 msgstr ""
 
-#: Cekirdek/Hukum.cs:314
+#: Cekirdek/Hukum.cs:317
 msgid "The recovery reports placeholder values on purpose (Android {0}, patch {1})."
 msgstr ""
 
-#: Cekirdek/Hukum.cs:322
+#: Cekirdek/Hukum.cs:325
 msgid "Other ROM builds were not measured."
 msgstr ""
 
-#: Cekirdek/Hukum.cs:325
+#: Cekirdek/Hukum.cs:328
 msgid "Not measured on this device: back up your data before you use this recovery."
 msgstr ""
 
-#: Cekirdek/Hukum.cs:328
+#: Cekirdek/Hukum.cs:331
 msgid "The ROM's fstab could not be read, so it is not known whether it uses metadata encryption. With metadata encryption, a higher value in the recovery can upgrade the key, and Android can then no longer unlock /data."
 msgstr ""
 
-#: Cekirdek/Hukum.cs:330
+#: Cekirdek/Hukum.cs:333
 msgid "This ROM uses metadata encryption. A higher value in the recovery can upgrade the key, and Android can then no longer unlock /data."
 msgstr ""
 
-#: Cekirdek/Hukum.cs:332
+#: Cekirdek/Hukum.cs:335
 msgid "This ROM has no metadata encryption, so the patch rule measured on tucana and bramble does not apply as is. Decrypt once in the recovery, then start Android and check that it still unlocks /data."
 msgstr ""
 
-#: Cekirdek/Hukum.cs:341
+#: Cekirdek/Hukum.cs:344
 msgid "This recovery cannot decrypt /data on this ROM. Wait for an image built for this ROM."
 msgstr ""
 
-#: Cekirdek/Hukum.cs:343
+#: Cekirdek/Hukum.cs:346
 msgid "It is not certain that this recovery decrypts /data on this ROM."
 msgstr ""
 
-#: Cekirdek/Hukum.cs:361
+#: Cekirdek/Hukum.cs:364
 msgid "The boot image header of the ROM has no Android version or security patch, so it is not known whether the recovery decrypts /data."
 msgstr ""
 
-#: Cekirdek/Hukum.cs:363
+#: Cekirdek/Hukum.cs:366
 msgid "The recovery image has no Android version or security patch, so it is not known whether it decrypts /data."
 msgstr ""
 
-#: Cekirdek/Hukum.cs:367
+#: Cekirdek/Hukum.cs:370
 msgid "The Android version ({0}) and the security patch month ({1}) are the same in both."
 msgstr ""
 
-#: Cekirdek/Hukum.cs:369
+#: Cekirdek/Hukum.cs:372
 msgid "The recovery reports Android {0} and patch {1}, the ROM Android {2} and patch {3}."
 msgstr ""
 
-#: Cekirdek/Hukum.cs:371
+#: Cekirdek/Hukum.cs:374
 msgid "Do not decrypt /data with this image: a higher value can upgrade the encryption key, and the ROM can then no longer unlock /data."
 msgstr ""
 
-#: Cekirdek/Hukum.cs:373
+#: Cekirdek/Hukum.cs:376
 msgid "With a lower value the key is refused in the recovery and /data stays encrypted. The key is not changed."
 msgstr ""
 
-#: Cekirdek/Hukum.cs:374
+#: Cekirdek/Hukum.cs:377
 msgid "The recovery reports Android {0}, the ROM Android {1}. The security patch month is the same."
 msgstr ""
 
-#: Cekirdek/Hukum.cs:383
+#: Cekirdek/Hukum.cs:386
 msgid "No verdict: do not flash until this is cleared up."
 msgstr ""
 
-#: Cekirdek/Hukum.cs:402
+#: Cekirdek/Hukum.cs:405
 msgid "Device"
 msgstr ""
 
-#: Cekirdek/Hukum.cs:403
+#: Cekirdek/Hukum.cs:406
 msgid "Android version"
 msgstr ""
 
-#: Cekirdek/Hukum.cs:404
+#: Cekirdek/Hukum.cs:407
 msgid "Security patch"
 msgstr ""
 
-#: Cekirdek/Hukum.cs:408
-#: Cekirdek/Hukum.cs:420
+#: Cekirdek/Hukum.cs:411
+#: Cekirdek/Hukum.cs:423
 #: Cekirdek/ImajKaydedici.cs:54
 msgid "Kernel"
 msgstr ""
 
-#: Cekirdek/Hukum.cs:409
+#: Cekirdek/Hukum.cs:412
 msgid "Kernel interface (KMI)"
 msgstr ""
 
-#: Cekirdek/Hukum.cs:410
+#: Cekirdek/Hukum.cs:413
 msgid "Modules in vendor_boot"
 msgstr ""
 
-#: Cekirdek/Hukum.cs:414
+#: Cekirdek/Hukum.cs:417
 msgid "Kernel / modules"
 msgstr ""
 
-#: Cekirdek/Hukum.cs:415
+#: Cekirdek/Hukum.cs:418
 msgid "Compiler"
 msgstr ""
 
-#: Cekirdek/Hukum.cs:422
+#: Cekirdek/Hukum.cs:425
 msgid "Metadata encryption"
 msgstr ""
 
-#: Cekirdek/Hukum.cs:427
+#: Cekirdek/Hukum.cs:430
 msgid "Written by the ROM"
 msgstr ""
 
-#: Cekirdek/Hukum.cs:427
+#: Cekirdek/Hukum.cs:430
 msgid "{0} partitions, including {1}"
 msgstr ""
 
-#: Cekirdek/Hukum.cs:431
+#: Cekirdek/Hukum.cs:434
 msgid "boot, header v{0}"
 msgstr ""
 
-#: Cekirdek/Hukum.cs:435
+#: Cekirdek/Hukum.cs:438
 msgid "vendor_boot, header v{0}"
 msgstr ""
 
-#: Cekirdek/Hukum.cs:435
+#: Cekirdek/Hukum.cs:438
 msgid "recovery, header v{0}"
 msgstr ""
 
-#: Cekirdek/Hukum.cs:440
+#: Cekirdek/Hukum.cs:443
 msgid "yes"
 msgstr ""
 
-#: Cekirdek/Hukum.cs:440
+#: Cekirdek/Hukum.cs:443
 msgid "no"
 msgstr ""
 
-#: Cekirdek/Hukum.cs:448
+#: Cekirdek/Hukum.cs:451
 msgid "rules {0}"
 msgstr ""
 
-#: Cekirdek/Hukum.cs:452
+#: Cekirdek/Hukum.cs:455
 msgid "Result: "
 msgstr ""
 
-#: Cekirdek/Imaj.cs:78
+#: Cekirdek/Imaj.cs:80
 msgid "This is not an Android boot, recovery or vendor_boot image."
 msgstr ""
 
-#: Cekirdek/Imaj.cs:80
-#: Cekirdek/Imaj.cs:186
+#: Cekirdek/Imaj.cs:82
+#: Cekirdek/Imaj.cs:208
 msgid "The image is incomplete."
 msgstr ""
 
-#: Cekirdek/Imaj.cs:128
+#: Cekirdek/Imaj.cs:134
+msgid "The image is incomplete: a part of it holds only zeros. Download it again."
+msgstr ""
+
+#: Cekirdek/Imaj.cs:141
 msgid "The image is incomplete: its header lists more data than the file holds. Download it again."
 msgstr ""
 
-#: Cekirdek/Imaj.cs:172
+#: Cekirdek/Imaj.cs:194
 msgid "The ramdisk of the image could not be unpacked: {0}"
 msgstr ""
 
-#: Cekirdek/Imaj.cs:182
+#: Cekirdek/Imaj.cs:204
 msgid "vendor_boot header version {0} is not supported."
 msgstr ""
 
-#: Cekirdek/Imaj.cs:226
+#: Cekirdek/Imaj.cs:249
 msgid "The ramdisk of the vendor_boot image could not be unpacked: {0}"
 msgstr ""
 
-#: Cekirdek/Imaj.cs:229
+#: Cekirdek/Imaj.cs:252
 msgid "prop.default was not found in the vendor_boot ramdisk, so its Android version and security patch are unknown."
 msgstr ""
 
-#: Cekirdek/Imaj.cs:301
+#: Cekirdek/Imaj.cs:330
 msgid "The image is incomplete or damaged: its ramdisk ends early. Download it again."
 msgstr ""
 

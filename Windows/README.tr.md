@@ -59,7 +59,7 @@ lineage-24.0-20261226 bramble paketinden çıkan üç imajın SHA-256 değerleri
 Kuralların tam metni [Ortak/KURALLAR.md](../Ortak/KURALLAR.md) içindedir. Kural sürümü Hakkında penceresinde ve raporda yazar.
 
 Kuralların kaynağı `..\Ortak\patch-check.ps1` betiğidir (SHA-256
-`8e0425dfb1627e69443032d202643553ddb4ad35e68729b5867ffde8f8416189`). Yeni kural önce betikte ölçülür.
+`c41cffcb2161f5009040436a1a84426673b79aeb4953e8739a7ad58286a5ccf7`). Yeni kural önce betikte ölçülür.
 `Cekirdek\FoxUnpack3.cs` ve `Cekirdek\FoxPayload2.cs` betikteki blokların aynısıdır.
 
 Ölçüme dayanan cihaz tabloları `..\Ortak\cihazlar.json` içindedir ve exe'ye gömülür. Exe'nin yanına bir
@@ -76,6 +76,7 @@ Kuralların kaynağı `..\Ortak\patch-check.ps1` betiğidir (SHA-256
 | Yer tutucu yama, ölçülmemiş cihaz, ROM metadata şifrelemeli ya da fstab okunamıyor | uymaz (sarı) | ölçülmedi (sarı), anahtar uyarısıyla |
 | Zip'teki imajın CRC'si tutmuyor | denetlenmez | hata, hüküm yok |
 | İmaj yarım inmiş ya da ramdisk'i bozuk | okunan bölümle hüküm verir | hata, hüküm yok |
+| Recovery'nin ramdisk'i okunamıyor (tanınmayan sıkıştırma) | uyar diyebilir | en iyi hâlde sarı |
 | Samsung tar'ı | okunmaz | okunur |
 
 ### vendor_boot başlık v4
@@ -95,8 +96,8 @@ tutmuyor: `google_ccd`, `google_dock`, `max77779-fg-i2c`.
 
 ### Sınırlar
 
-- Yarım inmiş imaj, başlığında yazan bölümler eksikse yakalanır. Yalnız sondaki dolgu eksikse imaj tam sayılır; dosyanın
-  başka bir yeri değişmişse (çekirdek, DTB) bu görülmez. Yayıncı SHA-256 veriyorsa onu karşılaştırın.
+- Yarım inmiş imaj, başlığında yazan bölümler eksikse yakalanır. Yalnız sondaki dolgu eksikse imaj tam sayılır. Boyu tam
+  olup içeriği değişmiş dosya (çekirdek, DTB) görülmez. Yayıncı SHA-256 veriyorsa onu karşılaştırın.
 - v4 kuralı yalnızca dosyalarla denendi, cihazda ölçülmedi. Yalnızca recovery parçası (`.cpio`) içeren
   OrangeFox zip'leri okunmaz. `vendor_dlkm` ext4 değilse (erofs) karşılaştırma eksik kalır ve bu yazılır.
 - `noDecrypt` tablosu cihaz adına bakar. O cihaz için başka birinin yaptığı, `/data`'yı çözen bir recovery de

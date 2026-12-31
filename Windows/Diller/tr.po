@@ -774,3 +774,11 @@ msgstr "İmajın ramdisk'i açılamadı: {0}"
 #: Cekirdek/Imaj.cs
 msgid "The image is incomplete or damaged: its ramdisk ends early. Download it again."
 msgstr "İmaj eksik ya da bozuk: ramdisk'i yarıda bitiyor. Yeniden indirin."
+
+#: Cekirdek/Imaj.cs
+msgid "The image is incomplete: a part of it holds only zeros. Download it again."
+msgstr "İmaj eksik: bir bölümünde yalnız sıfır var. Yeniden indirin."
+
+#: Cekirdek/Hukum.cs
+msgid "The Android version and patch match, but the ramdisk of the recovery could not be read. Its device and encryption settings are unknown."
+msgstr "Android sürümü ve yama tutuyor, ama recovery'nin ramdisk'i okunamadı. Cihazı ve şifreleme ayarları bilinmiyor."

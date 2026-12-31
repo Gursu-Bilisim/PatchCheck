@@ -43,6 +43,8 @@ namespace PatchCheck.Cekirdek
         public bool RecoveryParcasi;
         /// <summary>vendor_boot v4: imajın SHA-256'sı, sondaki boşluk sayılmadan.</summary>
         public string Ozet;
+        /// <summary>Ramdisk açılıp cpio olarak okundu mu. boot ve recovery'de v3 ve sonrası ile tanınmayan sıkıştırmada false.</summary>
+        public bool RamdiskOkundu;
         public FstabBilgisi RomFstab;
         public FstabBilgisi RecoveryFstab;
 
@@ -105,7 +107,8 @@ namespace PatchCheck.Cekirdek
         {
             if (surum >= 3)
             {
-                BolumlerSigiyorMu(d, 4096, 4096, U32(d, 8), U32(d, 12), surum == 4 ? U32(d, 1580) : 0);   // çekirdek, ramdisk, imza
+                long son = BolumlerSigiyorMu(d, 4096, 4096, U32(d, 8), U32(d, 12));   // çekirdek, ramdisk
+                if (surum == 4 && U32(d, 1580) != 0 && son + U32(d, 1580) > d.Length) throw SigmayanBolum();   // imza sıfır olabilir
                 return;
             }
             long sayfa = U32(d, 36);
@@ -116,19 +119,26 @@ namespace PatchCheck.Cekirdek
 
         /// <summary>
         /// Başlıkta yazan bölümler sırayla, her biri sayfa başında durur ve dosyaya sığmalıdır; sığmıyorsa indirme yarım
-        /// kalmıştır. Son bölümden sonraki dolgu aranmaz: imaj onsuz da tamdır, bazı araçlar yazmaz.
+        /// kalmıştır. Yeri baştan ayrılmış yarım bir indirmede boy tamdır, eksik yer sıfırdır: baştan sona sıfır olan bölüm de
+        /// eksik sayılır. Son bölümden sonraki dolgu aranmaz: imaj onsuz da tamdır, bazı araçlar yazmaz.
         /// </summary>
-        static void BolumlerSigiyorMu(byte[] d, long bas, long sayfa, params uint[] boyutlar)
+        /// <returns>Son bölümden sonraki sayfanın yeri.</returns>
+        static long BolumlerSigiyorMu(byte[] d, long bas, long sayfa, params uint[] boyutlar)
         {
-            if (sayfa == 0) return;
+            if (sayfa == 0) return bas;
             foreach (uint n in boyutlar)
             {
                 if (n == 0) continue;
-                if (bas + n > d.Length)
-                    throw new UyumHatasi(Dil.M("The image is incomplete: its header lists more data than the file holds. Download it again."));
+                if (bas + n > d.Length) throw SigmayanBolum();
+                if (new ReadOnlySpan<byte>(d, (int)bas, (int)n).IndexOfAnyExcept((byte)0) < 0)
+                    throw new UyumHatasi(Dil.M("The image is incomplete: a part of it holds only zeros. Download it again."));
                 bas += (n + sayfa - 1) / sayfa * sayfa;
             }
+            return bas;
         }
+
+        static UyumHatasi SigmayanBolum() =>
+            new UyumHatasi(Dil.M("The image is incomplete: its header lists more data than the file holds. Download it again."));
 
         /// <summary>
         /// Bölümün kopyası açılır: çözücü bütün imajı alsaydı yarım bir LZ4 bloğunda bölümün sonunu geçip dolguyu okur, veriyi
@@ -164,6 +174,7 @@ namespace PatchCheck.Cekirdek
             try
             {
                 byte[] raw = Ac(d, (int)bas, (int)boyut);
+                b.RamdiskOkundu = CpioMu(raw);
                 bool prop = false, rom = false, rec = false;
                 foreach (var g in CpioGirdileri(raw))
                 {
@@ -213,6 +224,7 @@ namespace PatchCheck.Cekirdek
                 {
                 if (tur == 2) b.RecoveryParcasi = true;
                 byte[] raw = Ac(d, pBas, pBoyut);
+                if (raw.Length >= 110 && !CpioMu(raw)) throw new InvalidDataException("not a cpio archive");
                 foreach (var g in CpioGirdileri(raw))
                 {
                     if (b.Moduller != null && g.NormalDosya && ModulYolu.IsMatch(g.Ad))
@@ -238,6 +250,8 @@ namespace PatchCheck.Cekirdek
             }
             if (prop == null)
                 throw new UyumHatasi(Dil.M("prop.default was not found in the vendor_boot ramdisk, so its Android version and security patch are unknown."));
+
+            b.RamdiskOkundu = true;
 
             string android = Ozellik(prop, "ro.build.version.release");
             string yama = Ozellik(prop, "ro.build.version.security_patch");
@@ -290,7 +304,7 @@ namespace PatchCheck.Cekirdek
         static IEnumerable<CpioGirdisi> CpioGirdileri(byte[] raw)
         {
             if (raw.Length < 110) throw YarimArsiv();
-            if (Encoding.ASCII.GetString(raw, 0, 5) != "07070") yield break;
+            if (!CpioMu(raw)) yield break;
             int p = 0;
             while (p + 110 <= raw.Length)
             {
@@ -310,6 +324,8 @@ namespace PatchCheck.Cekirdek
             }
             throw YarimArsiv();
         }
+
+        static bool CpioMu(byte[] raw) => raw.AsSpan().StartsWith("07070"u8);
 
         static UyumHatasi YarimArsiv() => new UyumHatasi(Dil.M("The image is incomplete or damaged: its ramdisk ends early. Download it again."));
 
