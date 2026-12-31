@@ -125,6 +125,7 @@
     <string name="n_rom_yamasi_yok">The boot image header of the ROM has no Android version or security patch, so it is not known whether the recovery decrypts /data.</string>
     <string name="n_recovery_yamasi_yok">The recovery image has no Android version or security patch, so it is not known whether it decrypts /data.</string>
     <string name="n_yama_ayni">The Android version (%1$s) and the security patch month (%2$s) are the same in both.</string>
+    <string name="n_ramdisk_okunamadi">The Android version and patch match, but the ramdisk of the recovery could not be read. Its device and encryption settings are unknown.</string>
     <string name="n_degerler">The recovery reports Android %1$s and patch %2$s, the ROM Android %3$s and patch %4$s.</string>
     <string name="n_yuksek">Do not decrypt /data with this image: a higher value can upgrade the encryption key, and the ROM can then no longer unlock /data.</string>
     <string name="n_dusuk">With a lower value the key is refused in the recovery and /data stays encrypted. The key is not changed.</string>
@@ -168,8 +169,11 @@
     <!-- Okuma hataları -->
     <string name="imaj_degil">This is not an Android boot, recovery or vendor_boot image.</string>
     <string name="imaj_eksik">The image is incomplete.</string>
+    <string name="bolum_sifir">The image is incomplete: a part of it holds only zeros. Download it again.</string>
+    <string name="bolum_sigmiyor">The image is incomplete: its header lists more data than the file holds. Download it again.</string>
+    <string name="ramdisk_yarim">The image is incomplete or damaged: its ramdisk ends early. Download it again.</string>
+    <string name="ramdisk_acilamadi">The ramdisk of the image could not be unpacked: %1$s</string>
     <string name="vendor_boot_surumu">vendor_boot header version %1$s is not supported.</string>
-    <string name="vendor_boot_eksik">The vendor_boot image is incomplete: its ramdisk ends after the end of the file.</string>
     <string name="vendor_boot_ramdisk">The ramdisk of the vendor_boot image could not be unpacked: %1$s</string>
     <string name="prop_yok">prop.default was not found in the vendor_boot ramdisk, so its Android version and security patch are unknown.</string>
     <string name="rom_degil">This file is not a ROM package: it has neither payload.bin nor boot.img at its root.</string>

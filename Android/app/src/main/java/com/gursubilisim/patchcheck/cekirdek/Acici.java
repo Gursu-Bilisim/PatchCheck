@@ -160,13 +160,18 @@ final class Acici {
     }
 
     private static int gzipParcasi(Veri v, int p, OutputStream c) throws IOException {
-        if (v.u8(p + 2) != 8) throw new IOException("gzip: method");
-        int bayrak = v.u8(p + 3);
-        p += 10;
-        if ((bayrak & 4) != 0) p += 2 + v.u16(p);
-        if ((bayrak & 8) != 0) while (v.u8(p++) != 0) ;
-        if ((bayrak & 16) != 0) while (v.u8(p++) != 0) ;
-        if ((bayrak & 2) != 0) p += 2;
+        try {
+            if (v.u8(p + 2) != 8) throw new IOException("gzip: method");
+            int bayrak = v.u8(p + 3);
+            if ((bayrak & 0xE0) != 0) throw new IOException("gzip: flags");
+            p += 10;
+            if ((bayrak & 4) != 0) p += 2 + v.u16(p);
+            if ((bayrak & 8) != 0) while (v.u8(p++) != 0) ;
+            if ((bayrak & 16) != 0) while (v.u8(p++) != 0) ;
+            if ((bayrak & 2) != 0) p += 2;
+        } catch (IndexOutOfBoundsException e) {
+            return v.boy();   // başlığın ortasında kesik; aşağıdaki kesik akış gibi
+        }
 
         Inflater z = new Inflater(true);
         try {
@@ -176,7 +181,7 @@ final class Acici {
             while (!z.finished()) {
                 if (z.needsInput()) {
                     int k = Math.min(g.length, v.boy() - verilen);
-                    if (k <= 0) return v.boy();   // Windows uygulaması gibi: kesik gzip'te oraya kadar açılan geçerli sayılır
+                    if (k <= 0) return v.boy();   // kesik akış: açılan kadarı verilir, ramdisk'in yarım olduğunu Cpio anlar
                     v.oku(verilen, g, 0, k);
                     z.setInput(g, 0, k);
                     verilen += k;

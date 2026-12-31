@@ -25,6 +25,10 @@ internet and does not flash anything.
 | ROM | OTA zip (`payload.bin`, or `boot.img` at its root), a bare `payload.bin`, a bare `boot.img` |
 | Recovery | OrangeFox zip and other zips with a `recovery.img`, `recovery.img`, `vendor_boot.img` (header v3 and v4), a Samsung tar with a `recovery.img` |
 
+A partly downloaded image, or one with a damaged ramdisk, gets an error, not a verdict. If only the padding at the end
+is missing, the image counts as complete. A file of full size with changed contents (kernel, DTB) is not noticed.
+Compare the SHA-256 when the publisher gives one.
+
 **Copy report** and **Share report** give the result as plain text, with file names but without paths.
 
 **Save the ROM's images** lists every image in the package with its size and lets you choose. The small ones needed

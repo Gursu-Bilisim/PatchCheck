@@ -135,6 +135,98 @@ public class OkumaTesti {
         }
     }
 
+    // ------------------------------------------------------------------ eksik imaj
+
+    private static byte[] imaj(String imza, int boy, int... ofsetVeDeger) {
+        ByteBuffer b = ByteBuffer.allocate(boy).order(ByteOrder.LITTLE_ENDIAN).put(imza.getBytes(StandardCharsets.US_ASCII));
+        for (int i = 0; i < ofsetVeDeger.length; i += 2) b.putInt(ofsetVeDeger[i], ofsetVeDeger[i + 1]);
+        return b.array();
+    }
+
+    /** Bölümlerin yerini doldurur; sıfır olan bölüm eksik sayılır. */
+    private static byte[] dolu(byte[] d, int bas) {
+        Arrays.fill(d, bas, d.length, (byte) 0xD7);
+        return d;
+    }
+
+    /** İmaj okunursa null, okunmazsa hatanın kimliği. */
+    private Ileti hata(byte[] d) throws IOException {
+        try (Depo depo = new Depo(klasor.getRoot(), new Iptal())) {
+            ImajOkuyucu.oku(Veri.dizi(d), depo);
+            return null;
+        } catch (UyumHatasi e) {
+            return e.ileti.kimlik();
+        }
+    }
+
+    /** Her başlık sürümünde son bölümün son baytı: varsa imaj tam, yoksa eksik. Bölümler sayfa başında durur. */
+    @Test
+    public void bolumlerDosyayaSigmali() throws IOException {
+        int s = 4096;
+        // çekirdek ve ramdisk birer sayfadan kısa, ardından sınanan bölüm: 100 bayt
+        int[][] boot = {{24, 0}, {40, 0}, {1632, 1}, {1632, 2}, {1648, 2}};   // second, Samsung DT, recovery_dtbo, DTB
+        for (int[] b : boot) {
+            int surum = b[0] == 40 ? 100 : b[1];
+            byte[] d = dolu(imaj("ANDROID!", 3 * s + 100, 8, 10, 16, 200, 36, s, 40, surum, b[0], 100), s);
+            assertNull("ofset " + b[0], hata(d));
+            assertEquals("ofset " + b[0], Ileti.BOLUM_SIGMIYOR, hata(Arrays.copyOf(d, d.length - 1)));
+            Arrays.fill(d, 3 * s, d.length - 1, (byte) 0);
+            assertNull("ofset " + b[0] + ", tek bayt dolu", hata(d));
+            d[d.length - 1] = 0;
+            assertEquals("ofset " + b[0], Ileti.BOLUM_SIFIR, hata(d));
+        }
+        for (int surum = 3; surum <= 4; surum++) {   // v3'te imza alanı yoktur, oradaki değer bakılmadan geçilir
+            byte[] d = dolu(imaj("ANDROID!", 3 * s + 100, 8, 10, 12, 200, 40, surum, 1580, 100), s);
+            Arrays.fill(d, 3 * s, d.length, (byte) 0);   // imza sıfır olabilir
+            assertNull("boot v" + surum, hata(d));
+            assertEquals("boot v" + surum, surum == 4 ? Ileti.BOLUM_SIGMIYOR : null, hata(Arrays.copyOf(d, d.length - 1)));
+            Arrays.fill(d, 2 * s, 3 * s, (byte) 0);
+            assertEquals("boot v" + surum, Ileti.BOLUM_SIFIR, hata(d));
+        }
+        // sayfa 0 ise denetim atlanır; işaretsiz boylar taşmaz
+        assertNull(hata(imaj("ANDROID!", s, 8, 1 << 30, 40, 2)));
+        assertEquals(Ileti.BOLUM_SIGMIYOR, hata(imaj("ANDROID!", 3 * s, 8, -1, 16, 200, 36, s)));
+        for (int o : new int[]{2100, 2124}) {   // DTB, bootconfig; ramdisk cpio değil
+            byte[] d = dolu(imaj("VNDRBOOT", 2 * s + 100, 8, 4, 12, s, 24, 200, 2096, 2128, o, 100), s);
+            assertEquals("ofset " + o, Ileti.VENDOR_BOOT_RAMDISK, hata(d));
+            assertEquals("ofset " + o, Ileti.BOLUM_SIGMIYOR, hata(Arrays.copyOf(d, d.length - 1)));
+        }
+        assertEquals(Ileti.IMAJ_EKSIK, hata(imaj("VNDRBOOT", s, 8, 3, 12, s)));
+    }
+
+    private static byte[] cpio(String ad, String icerik) {
+        String b = String.format("070701%08x%08x%032x%08x%032x%08x%08x", 1, 0x8000, 0, icerik.length(), 0, ad.length() + 1, 0);
+        StringBuilder s = new StringBuilder(b).append(ad).append('\0');
+        while (s.length() % 4 != 0) s.append('\0');
+        s.append(icerik);
+        while (s.length() % 4 != 0) s.append('\0');
+        return s.toString().getBytes(StandardCharsets.US_ASCII);
+    }
+
+    /** Ramdisk hangi baytta kesilirse kesilsin hüküm verilmez; sıkıştırması hata vermese de. */
+    @Test
+    public void yarimRamdisk() throws IOException {
+        byte[] prop = cpio("prop.default", "ro.product.device=tucana\n"), son = cpio("TRAILER!!!", ""), r = birlestir(prop, son);
+        int s = 4096;
+        for (int n = 1; n <= r.length; n++) {
+            byte[] d = imaj("ANDROID!", s + r.length, 16, n, 36, s);
+            System.arraycopy(r, 0, d, s, n);
+            // son kaydın adından sonraki hizalama aranmaz
+            assertEquals("bayt " + n, n < prop.length + 110 + 11 ? Ileti.RAMDISK_YARIM : null, hata(d));
+        }
+        // tanınmayan veri: bir kayıt başlığından kısaysa yarım, değilse hata değil
+        assertEquals(Ileti.RAMDISK_YARIM, hata(dolu(imaj("ANDROID!", s + 200, 16, 109, 36, s), s)));
+        assertNull(hata(dolu(imaj("ANDROID!", s + 200, 16, 110, 36, s), s)));
+        byte[] ara = birlestir(prop, "0707".getBytes(StandardCharsets.US_ASCII), new byte[200]), d = imaj("ANDROID!", s + ara.length, 16, ara.length, 36, s);
+        System.arraycopy(ara, 0, d, s, ara.length);
+        assertEquals(Ileti.RAMDISK_YARIM, hata(d));
+        byte[] g = sikistir(r, GZIPOutputStream::new);
+        g[g.length - 6] ^= 1;   // CRC
+        d = imaj("ANDROID!", s + g.length, 16, g.length, 36, s);
+        System.arraycopy(g, 0, d, s, g.length);
+        assertEquals(Ileti.RAMDISK_ACILAMADI, hata(d));
+    }
+
     // ------------------------------------------------------------------ paketler
 
     private static File ornek(String yol) {

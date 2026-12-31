@@ -1,5 +1,6 @@
 package com.gursubilisim.patchcheck.cekirdek;
 
+import java.io.EOFException;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -46,9 +47,41 @@ final class ImajOkuyucu {
             int yama = (int) (s & 0x7FF);
             if (yama != 0) b.yamaAyi = b.yamaTarihi = String.format(Locale.ROOT, "%04d-%02d", (yama >> 4) + 2000, yama & 0xF);
         }
+        bootBolumleri(v, b.baslikSurumu);
         cekirdek(v, b, depo);
         if (b.baslikSurumu < 3) ramdisk(v, b, depo);
         return b;
+    }
+
+    private static void bootBolumleri(Veri v, int surum) {
+        if (surum >= 3) {   // çekirdek, ramdisk
+            long son = bolumlerTamMi(v, 4096, 4096, v.u32(8), v.u32(12)), imza = surum == 4 ? v.u32(1580) : 0;
+            // imzasız derlemede imza alanı sıfır olabilir, yalnız sığmasına bakılır
+            if (imza != 0 && son + imza > v.boy()) throw new UyumHatasi(Metin.al(Ileti.BOLUM_SIGMIYOR));
+            return;
+        }
+        long sayfa = v.u32(36), dt = v.u32(40);
+        // çekirdek, ramdisk, second, Samsung DT, recovery_dtbo, DTB
+        bolumlerTamMi(v, sayfa, sayfa, v.u32(8), v.u32(16), v.u32(24), dt > 4 ? dt : 0,
+                surum >= 1 ? v.u32(1632) : 0, surum == 2 ? v.u32(1648) : 0);
+    }
+
+    /**
+     * Başlıkta yazan bölümler sırayla, her biri sayfa başında durur ve dosyaya sığmalıdır; sığmıyorsa imaj yarımdır
+     * (KURALLAR.md, "Eksik imaj"). Yeri baştan ayrılmış yarım bir indirmede boy tamdır, eksik yer sıfırdır: baştan sona
+     * sıfır olan bölüm de eksik sayılır. Son bölümden sonraki dolgu aranmaz: imaj onsuz da tamdır, bazı araçlar yazmaz.
+     *
+     * @return son bölümden sonraki sayfanın yeri
+     */
+    private static long bolumlerTamMi(Veri v, long bas, long sayfa, long... boylar) {
+        if (sayfa == 0) return bas;
+        for (long n : boylar) {
+            if (n == 0) continue;
+            if (bas + n > v.boy()) throw new UyumHatasi(Metin.al(Ileti.BOLUM_SIGMIYOR));
+            if (sondakiSifirlarsiz(v.dilim(bas, n)) == 0) throw new UyumHatasi(Metin.al(Ileti.BOLUM_SIFIR));
+            bas += yukariYuvarla(n, sayfa);
+        }
+        return bas;
     }
 
     private static void cekirdek(Veri v, ImajBilgisi b, Depo depo) {
@@ -107,10 +140,13 @@ final class ImajOkuyucu {
         long bas = sayfa + yukariYuvarla(cekirdek, sayfa);
         if (boy == 0 || bas + boy > v.boy()) return;
         try {
-            Cpio c = new Cpio(Acici.ac(v.dilim(bas, boy), depo));
+            Veri acik = Acici.ac(v.dilim(bas, boy), depo);
+            Cpio c = new Cpio(acik);
+            b.ramdiskOkundu = Cpio.mu(acik);
             boolean prop = false, rom = false, rec = false;
             Cpio.Girdi g;
-            while (!(prop && rom && rec) && (g = c.sonraki()) != null) {
+            while ((g = c.sonraki()) != null) {   // aranan bulununca durulmaz: arşivin sonu da denetlenir
+                depo.iptal().denetle();
                 if (!g.normalDosya) continue;
                 if (!prop && (g.adi("prop.default") || g.adi("default.prop"))) {
                     prop = true;
@@ -126,8 +162,14 @@ final class ImajOkuyucu {
         } catch (Durduran e) {
             throw e;
         } catch (IOException | RuntimeException e) {
-            // bozulmadan önce okunanlar kalır
+            throw acilamadi(Ileti.RAMDISK_ACILAMADI, e);
         }
+    }
+
+    /** Çözücü verinin sonunu aştıysa iletisi kullanıcıya bir şey söylemez, onun yerine ramdisk'in yarım olduğu yazılır. */
+    private static UyumHatasi acilamadi(Ileti ileti, Exception e) {
+        boolean yarim = e instanceof EOFException || e instanceof IndexOutOfBoundsException;
+        return new UyumHatasi(yarim ? Metin.al(Ileti.RAMDISK_YARIM) : Metin.al(ileti, e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage()), e);
     }
 
     private static long yukariYuvarla(long n, long sayfa) {
@@ -151,12 +193,14 @@ final class ImajOkuyucu {
         if (surum != 3 && surum != 4) throw new UyumHatasi(Metin.al(Ileti.VENDOR_BOOT_SURUMU, surum));
         long sayfa = v.u32(12), boy = v.u32(24);
         long bas = sayfa == 0 ? 0 : yukariYuvarla(v.u32(2096), sayfa);
-        if (sayfa == 0 || boy == 0 || bas + boy > v.boy()) throw new UyumHatasi(Metin.al(Ileti.VENDOR_BOOT_EKSIK));
+        if (sayfa == 0 || boy == 0) throw new UyumHatasi(Metin.al(Ileti.IMAJ_EKSIK));
+        boolean v4 = surum == 4;
+        // ramdisk, DTB, parça tablosu, bootconfig
+        bolumlerTamMi(v, bas, sayfa, boy, v.u32(2100), v4 ? v.u32(2112) : 0, v4 ? v.u32(2124) : 0);
 
         ImajBilgisi b = new ImajBilgisi();
         b.vendorBoot = true;
         b.baslikSurumu = (int) surum;
-        boolean v4 = surum == 4;
         if (v4) {
             b.moduller = new ArrayList<>();
             b.ozet = Veri.onaltilik(v.sha256(sondakiSifirlarsiz(v)));
@@ -165,7 +209,9 @@ final class ImajOkuyucu {
         try {
             for (Parca p : v4 ? parcalar(v, bas, boy, sayfa) : Collections.singletonList(new Parca(bas, boy, 0))) {
                 if (p.tur == 2) b.recoveryParcasi = true;
-                Cpio c = new Cpio(Acici.ac(v.dilim(p.bas, p.boy), depo));
+                Veri acik = Acici.ac(v.dilim(p.bas, p.boy), depo);
+                Cpio c = new Cpio(acik);
+                if (!Cpio.mu(acik)) throw new IOException("not a cpio archive");
                 Cpio.Girdi g;
                 while ((g = c.sonraki()) != null) {
                     depo.iptal().denetle();
@@ -180,16 +226,16 @@ final class ImajOkuyucu {
                         if (b.modul == null) b.modul = sonrakiSozcuk(g.icerik, VERMAGIC, false);
                         if (b.modulDerleyici == null) b.modulDerleyici = sonrakiSozcuk(g.icerik, CLANG, true);
                     }
-                    if (!v4 && prop != null && b.modul != null && b.modulDerleyici != null) break;
                 }
             }
         } catch (Durduran e) {
             throw e;
         } catch (IOException | RuntimeException e) {
-            throw new UyumHatasi(Metin.al(Ileti.VENDOR_BOOT_RAMDISK, String.valueOf(e.getMessage())), e);
+            throw acilamadi(Ileti.VENDOR_BOOT_RAMDISK, e);
         }
         if (v4 && !b.moduller.isEmpty()) b.modul = b.moduller.get(0).surum;
         if (prop == null) throw new UyumHatasi(Metin.al(Ileti.PROP_YOK));
+        b.ramdiskOkundu = true;
 
         String android = ozellik(prop, "ro.build.version.release"), yama = ozellik(prop, "ro.build.version.security_patch");
         if (android != null && !android.isEmpty()) {

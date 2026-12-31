@@ -6,7 +6,7 @@ import java.util.Objects;
 /** Ortak/KURALLAR.md'deki hüküm sırası. Bir kural burada değişmez: önce ölçülür, sonra belge ve kural sürümü değişir. */
 public final class HukumVerici {
     /** KURALLAR.md'nin başındaki sayı; test ikisini karşılaştırır. */
-    public static final int KURAL_SURUMU = 1;
+    public static final int KURAL_SURUMU = 2;
 
     /** Yer tutucu yama yılı (PLATFORM_SECURITY_PATCH := 2099-12-31 ve sonrası). */
     private static final int YER_TUTUCU_YIL = 2099;
@@ -168,6 +168,8 @@ public final class HukumVerici {
 
         Sifre sifre = sifre(rom, rec);
         if (sifre.kod != HukumKodu.Uyar && r.yamaYili() >= YER_TUTUCU_YIL) return yerTutucu(romFs, r, t);
+        // Android ve yama başlıktan okunur. Ramdisk okunamadıysa cihaz yalnız dosya adından biliniyordur: yeşil verilmez
+        if (sifre.kod == HukumKodu.Uyar && !r.ramdiskOkundu) return belirsiz(Metin.al(Ileti.N_RAMDISK_OKUNAMADI));
         Hukum h = sifreHukmu(sifre, Ileti.B_RECOVERY_UYAR, Ileti.B_RECOVERY_DUSUK, Ileti.B_RECOVERY_ALT_SURUM);
         if (!h.gerekceler.contains(sifre.neden)) h.gerekceler.add(sifre.neden);
         return h;

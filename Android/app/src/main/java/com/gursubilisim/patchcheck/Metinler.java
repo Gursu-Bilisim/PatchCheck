@@ -134,6 +134,8 @@ final class Metinler implements Metin.Kaynak {
                 return R.string.n_recovery_yamasi_yok;
             case N_YAMA_AYNI:
                 return R.string.n_yama_ayni;
+            case N_RAMDISK_OKUNAMADI:
+                return R.string.n_ramdisk_okunamadi;
             case N_DEGERLER:
                 return R.string.n_degerler;
             case N_YUKSEK:
@@ -204,10 +206,16 @@ final class Metinler implements Metin.Kaynak {
                 return R.string.imaj_degil;
             case IMAJ_EKSIK:
                 return R.string.imaj_eksik;
+            case BOLUM_SIFIR:
+                return R.string.bolum_sifir;
+            case BOLUM_SIGMIYOR:
+                return R.string.bolum_sigmiyor;
+            case RAMDISK_YARIM:
+                return R.string.ramdisk_yarim;
+            case RAMDISK_ACILAMADI:
+                return R.string.ramdisk_acilamadi;
             case VENDOR_BOOT_SURUMU:
                 return R.string.vendor_boot_surumu;
-            case VENDOR_BOOT_EKSIK:
-                return R.string.vendor_boot_eksik;
             case VENDOR_BOOT_RAMDISK:
                 return R.string.vendor_boot_ramdisk;
             case PROP_YOK:

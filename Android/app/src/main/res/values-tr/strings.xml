@@ -124,6 +124,7 @@
     <string name="n_rom_yamasi_yok">ROM\'un boot başlığında Android sürümü ya da güvenlik yaması yok, bu yüzden recovery\'nin /data\'yı çözüp çözmeyeceği bilinmiyor.</string>
     <string name="n_recovery_yamasi_yok">Recovery imajında Android sürümü ya da güvenlik yaması yok, bu yüzden /data\'yı çözüp çözmeyeceği bilinmiyor.</string>
     <string name="n_yama_ayni">Android sürümü (%1$s) ve güvenlik yaması ayı (%2$s) ikisinde de aynı.</string>
+    <string name="n_ramdisk_okunamadi">Android sürümü ve yama tutuyor, ama recovery\'nin ramdisk\'i okunamadı. Cihazı ve şifreleme ayarları bilinmiyor.</string>
     <string name="n_degerler">Recovery Android %1$s ve %2$s yamasını bildiriyor, ROM Android %3$s ve %4$s yamasını.</string>
     <string name="n_yuksek">Bu imajla /data\'yı çözmeyin: yüksek değer şifreleme anahtarını yükseltebilir ve ROM kendi /data\'sını bir daha açamayabilir.</string>
     <string name="n_dusuk">Düşük değerde anahtar recovery\'de reddedilir ve /data şifreli kalır. Anahtar değişmez.</string>
@@ -167,8 +168,11 @@
     <!-- Okuma hataları -->
     <string name="imaj_degil">Bu bir Android boot, recovery ya da vendor_boot imajı değil.</string>
     <string name="imaj_eksik">İmaj eksik.</string>
+    <string name="bolum_sifir">İmaj eksik: bir bölümünde yalnız sıfır var. Yeniden indirin.</string>
+    <string name="bolum_sigmiyor">İmaj eksik: başlığında yazan bölümler dosyaya sığmıyor. Yeniden indirin.</string>
+    <string name="ramdisk_yarim">İmaj eksik ya da bozuk: ramdisk\'i yarıda bitiyor. Yeniden indirin.</string>
+    <string name="ramdisk_acilamadi">İmajın ramdisk\'i açılamadı: %1$s</string>
     <string name="vendor_boot_surumu">vendor_boot başlık sürümü %1$s desteklenmiyor.</string>
-    <string name="vendor_boot_eksik">vendor_boot imajı eksik: ramdisk\'i dosyanın sonundan sonra bitiyor.</string>
     <string name="vendor_boot_ramdisk">vendor_boot imajının ramdisk\'i açılamadı: %1$s</string>
     <string name="prop_yok">vendor_boot ramdisk\'inde prop.default bulunamadı, bu yüzden Android sürümü ve güvenlik yaması bilinmiyor.</string>
     <string name="rom_degil">Bu dosya ROM paketi değil: kökünde payload.bin de boot.img de yok.</string>

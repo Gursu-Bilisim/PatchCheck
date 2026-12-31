@@ -3,7 +3,14 @@
 Release tags are `android-v<version>`. The rule version is the number at the top of
 [KURALLAR.md](../Ortak/KURALLAR.md).
 
-## 0.1.0
+## 0.1.1 - 2026-12-31
+
+Rule version 2.
+
+- An incomplete or damaged image is now reported as an error. Before, a partly downloaded `recovery.img` or `vendor_boot.img` could get a green verdict, because the parts that are read are at the start of the file. Zip and `payload.bin` packages were already checked. This includes downloads whose missing part is filled with zeros.
+- A recovery whose ramdisk cannot be read no longer gets a green verdict based on its file name.
+
+## 0.1.0 - 2026-12-31
 
 First version. Rule version 1.
 

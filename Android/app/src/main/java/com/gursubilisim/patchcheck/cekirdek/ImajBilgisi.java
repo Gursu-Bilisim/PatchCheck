@@ -23,6 +23,8 @@ public final class ImajBilgisi {
     boolean recoveryParcasi;
     /** vendor_boot v4: sondaki sıfırlar sayılmadan imajın SHA-256'sı. */
     String ozet;
+    /** Ramdisk açılıp cpio olarak okundu mu. boot ve recovery'de v3 ve sonrası ile tanınmayan sıkıştırmada false. */
+    boolean ramdiskOkundu;
     FstabBilgisi romFstab, recoveryFstab;
 
     public String cihaz() {

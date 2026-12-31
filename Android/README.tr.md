@@ -24,6 +24,9 @@ Uygulama seçilen dosyaları yalnızca okur, imajları yalnız istenirse yazar. 
 | ROM | OTA zip'i (`payload.bin` ya da kökünde `boot.img`), çıplak `payload.bin`, çıplak `boot.img` |
 | Recovery | OrangeFox zip'i ve içinde `recovery.img` olan öteki zip'ler, `recovery.img`, `vendor_boot.img` (başlık v3 ve v4), içinde `recovery.img` olan Samsung tar'ı |
 
+Yarım inmiş ya da ramdisk'i bozuk imajda hüküm verilmez, hata yazılır. Yalnız sondaki dolgu eksikse imaj tam sayılır.
+Boyu tam olup içeriği değişmiş dosya (çekirdek, DTB) görülmez. Yayıncı SHA-256 veriyorsa onu karşılaştırın.
+
 **Raporu kopyala** ve **Raporu paylaş** sonucu düz metin olarak verir; dosya adları yazılır, yolları yazılmaz.
 
 **ROM'un imajlarını kaydet** paketteki bütün imajları boyutlarıyla listeler, hangilerinin yazılacağı seçilir. Root yaması
