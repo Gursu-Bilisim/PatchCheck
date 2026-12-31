@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PatchCheck\n"
-"POT-Creation-Date: 2026-12-31 02:05+0000\n"
+"POT-Creation-Date: 2026-12-31 06:04+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -723,23 +723,32 @@ msgid "This is not an Android boot, recovery or vendor_boot image."
 msgstr ""
 
 #: Cekirdek/Imaj.cs:80
+#: Cekirdek/Imaj.cs:186
 msgid "The image is incomplete."
 msgstr ""
 
-#: Cekirdek/Imaj.cs:150
+#: Cekirdek/Imaj.cs:128
+msgid "The image is incomplete: its header lists more data than the file holds. Download it again."
+msgstr ""
+
+#: Cekirdek/Imaj.cs:172
+msgid "The ramdisk of the image could not be unpacked: {0}"
+msgstr ""
+
+#: Cekirdek/Imaj.cs:182
 msgid "vendor_boot header version {0} is not supported."
 msgstr ""
 
-#: Cekirdek/Imaj.cs:154
-msgid "The vendor_boot image is incomplete: its ramdisk ends after the end of the file."
-msgstr ""
-
-#: Cekirdek/Imaj.cs:193
+#: Cekirdek/Imaj.cs:226
 msgid "The ramdisk of the vendor_boot image could not be unpacked: {0}"
 msgstr ""
 
-#: Cekirdek/Imaj.cs:196
+#: Cekirdek/Imaj.cs:229
 msgid "prop.default was not found in the vendor_boot ramdisk, so its Android version and security patch are unknown."
+msgstr ""
+
+#: Cekirdek/Imaj.cs:301
+msgid "The image is incomplete or damaged: its ramdisk ends early. Download it again."
 msgstr ""
 
 #: Cekirdek/ImajKaydedici.cs:55

@@ -75,6 +75,7 @@ Kuralların kaynağı `..\Ortak\patch-check.ps1` betiğidir (SHA-256
 | `recovery` bölümü, yaması ya da Android'i ROM'unkinden yüksek | uymaz (sarı) | yazma (kırmızı) |
 | Yer tutucu yama, ölçülmemiş cihaz, ROM metadata şifrelemeli ya da fstab okunamıyor | uymaz (sarı) | ölçülmedi (sarı), anahtar uyarısıyla |
 | Zip'teki imajın CRC'si tutmuyor | denetlenmez | hata, hüküm yok |
+| İmaj yarım inmiş ya da ramdisk'i bozuk | okunan bölümle hüküm verir | hata, hüküm yok |
 | Samsung tar'ı | okunmaz | okunur |
 
 ### vendor_boot başlık v4
@@ -94,6 +95,8 @@ tutmuyor: `google_ccd`, `google_dock`, `max77779-fg-i2c`.
 
 ### Sınırlar
 
+- Yarım inmiş imaj, başlığında yazan bölümler eksikse yakalanır. Yalnız sondaki dolgu eksikse imaj tam sayılır; dosyanın
+  başka bir yeri değişmişse (çekirdek, DTB) bu görülmez. Yayıncı SHA-256 veriyorsa onu karşılaştırın.
 - v4 kuralı yalnızca dosyalarla denendi, cihazda ölçülmedi. Yalnızca recovery parçası (`.cpio`) içeren
   OrangeFox zip'leri okunmaz. `vendor_dlkm` ext4 değilse (erofs) karşılaştırma eksik kalır ve bu yazılır.
 - `noDecrypt` tablosu cihaz adına bakar. O cihaz için başka birinin yaptığı, `/data`'yı çözen bir recovery de

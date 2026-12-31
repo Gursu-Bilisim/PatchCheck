@@ -95,9 +95,39 @@ namespace PatchCheck.Cekirdek
                 b.AndroidSurumu = $"{(v >> 25) & 0x7F}.{(v >> 18) & 0x7F}.{(v >> 11) & 0x7F}";
                 if (yama != 0) b.YamaAyi = b.YamaTarihi = $"{(yama >> 4) + 2000:D4}-{yama & 0xF:D2}";
             }
+            BootBolumleri(d, surum);
             CekirdegiOku(d, b);
             if (surum < 3) RamdiskiOku(d, b);
             return b;
+        }
+
+        static void BootBolumleri(byte[] d, uint surum)
+        {
+            if (surum >= 3)
+            {
+                BolumlerSigiyorMu(d, 4096, 4096, U32(d, 8), U32(d, 12), surum == 4 ? U32(d, 1580) : 0);   // çekirdek, ramdisk, imza
+                return;
+            }
+            long sayfa = U32(d, 36);
+            uint dt = U32(d, 40);
+            BolumlerSigiyorMu(d, sayfa, sayfa, U32(d, 8), U32(d, 16), U32(d, 24), dt > 4 ? dt : 0,   // çekirdek, ramdisk, second, Samsung DT
+                surum >= 1 ? U32(d, 1632) : 0, surum == 2 ? U32(d, 1648) : 0);                       // recovery_dtbo, DTB
+        }
+
+        /// <summary>
+        /// Başlıkta yazan bölümler sırayla, her biri sayfa başında durur ve dosyaya sığmalıdır; sığmıyorsa indirme yarım
+        /// kalmıştır. Son bölümden sonraki dolgu aranmaz: imaj onsuz da tamdır, bazı araçlar yazmaz.
+        /// </summary>
+        static void BolumlerSigiyorMu(byte[] d, long bas, long sayfa, params uint[] boyutlar)
+        {
+            if (sayfa == 0) return;
+            foreach (uint n in boyutlar)
+            {
+                if (n == 0) continue;
+                if (bas + n > d.Length)
+                    throw new UyumHatasi(Dil.M("The image is incomplete: its header lists more data than the file holds. Download it again."));
+                bas += (n + sayfa - 1) / sayfa * sayfa;
+            }
         }
 
         static void CekirdegiOku(byte[] d, ImajBilgisi b)
@@ -135,10 +165,12 @@ namespace PatchCheck.Cekirdek
                     }
                     else if (!rom && RomFstabYolu.IsMatch(g.Ad)) { rom = true; b.RomFstab = FstabCoz(g.Ad, Metin(raw, g)); }
                     else if (!rec && RecoveryFstabYolu.IsMatch(g.Ad)) { rec = true; b.RecoveryFstab = FstabCoz(g.Ad, Metin(raw, g)); }
-                    if (prop && rom && rec) break;
                 }
             }
-            catch (Exception e) when (CozmeHatasi(e)) { }
+            catch (Exception e) when (CozmeHatasi(e))
+            {
+                throw new UyumHatasi(Dil.M("The ramdisk of the image could not be unpacked: {0}", e.Message), e);
+            }
         }
 
         // ------------------------------------------------------------------ vendor_boot
@@ -150,8 +182,10 @@ namespace PatchCheck.Cekirdek
                 throw new UyumHatasi(Dil.M("vendor_boot header version {0} is not supported.", surum));
             long sayfa = U32(d, 12), boyut = U32(d, 24), baslik = U32(d, 2096);
             long bas = sayfa == 0 ? 0 : (baslik + sayfa - 1) / sayfa * sayfa;
-            if (sayfa == 0 || boyut == 0 || bas + boyut > d.Length)
-                throw new UyumHatasi(Dil.M("The vendor_boot image is incomplete: its ramdisk ends after the end of the file."));
+            if (sayfa == 0 || boyut == 0)
+                throw new UyumHatasi(Dil.M("The image is incomplete."));
+            // ramdisk, DTB; v4'te ayrıca ramdisk parça tablosu ve bootconfig
+            BolumlerSigiyorMu(d, bas, sayfa, U32(d, 24), U32(d, 2100), surum == 4 ? U32(d, 2112) : 0, surum == 4 ? U32(d, 2124) : 0);
 
             var b = new ImajBilgisi { VendorBoot = true, BaslikSurumu = surum };
             if (surum == 4)
@@ -184,7 +218,6 @@ namespace PatchCheck.Cekirdek
                         if (b.ModulDerleyici == null)
                             b.ModulDerleyici = SonrakiSozcuk(raw, g, "clang version ", c => c == '.' || (c >= '0' && c <= '9'));
                     }
-                    if (b.Moduller == null && prop != null && b.Modul != null && b.ModulDerleyici != null) break;
                 }
                 }
             }
@@ -237,26 +270,35 @@ namespace PatchCheck.Cekirdek
 
         struct CpioGirdisi { public string Ad; public int Bas, Boyut; public bool NormalDosya; }
 
+        /// <summary>
+        /// Arşiv "TRAILER!!!" kaydıyla biter. Bitmiyorsa sıkıştırılmış veri yarım demektir: GZipStream kesik akışta,
+        /// FoxUnpack3 de sığmayan LZ4 bloğunda hata vermez. Çağıranlar bu yüzden sonuna kadar okur, erken çıkmaz.
+        /// cpio ile başlamayan veri (tanınmayan sıkıştırma) hata değildir, boş döner.
+        /// </summary>
         static IEnumerable<CpioGirdisi> CpioGirdileri(byte[] raw)
         {
+            if (raw.Length < 5 || Encoding.ASCII.GetString(raw, 0, 5) != "07070") yield break;
             int p = 0;
             while (p + 110 <= raw.Length)
             {
                 string h = Encoding.ASCII.GetString(raw, p, 110);
-                if (!h.StartsWith("07070", StringComparison.Ordinal)) yield break;
+                if (!h.StartsWith("07070", StringComparison.Ordinal)) throw YarimArsiv();
                 int kip = Convert.ToInt32(h.Substring(14, 8), 16);
                 int boyut = Convert.ToInt32(h.Substring(54, 8), 16);
                 int ad = Convert.ToInt32(h.Substring(94, 8), 16);
                 p += 110;
-                if (ad < 1 || boyut < 0 || (long)p + ad > raw.Length) throw new InvalidDataException("cpio");
+                if (ad < 1 || boyut < 0 || (long)p + ad > raw.Length) throw YarimArsiv();
                 string isim = Encoding.ASCII.GetString(raw, p, ad - 1).TrimStart('/');
                 p = (p + ad + 3) & ~3;
                 if (isim == "TRAILER!!!") yield break;
-                if ((long)p + boyut > raw.Length) throw new InvalidDataException("cpio");
+                if ((long)p + boyut > raw.Length) throw YarimArsiv();
                 yield return new CpioGirdisi { Ad = isim, Bas = p, Boyut = boyut, NormalDosya = (kip & 0xF000) == 0x8000 };
                 p = (p + boyut + 3) & ~3;
             }
+            throw YarimArsiv();
         }
+
+        static UyumHatasi YarimArsiv() => new UyumHatasi(Dil.M("The image is incomplete or damaged: its ramdisk ends early. Download it again."));
 
         static bool Ayni(string a, string b) => string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
 
@@ -337,6 +379,6 @@ namespace PatchCheck.Cekirdek
         /// Bozuk sıkıştırılmış veride çözücülerin atabildiği hatalar. FoxLzma düz Exception atar; bellek yetmemesi ve
         /// iptal bunların dışındadır ve yukarı geçer.
         /// </summary>
-        static bool CozmeHatasi(Exception e) => !(e is OutOfMemoryException) && !(e is OperationCanceledException);
+        static bool CozmeHatasi(Exception e) => !(e is OutOfMemoryException) && !(e is OperationCanceledException) && !(e is UyumHatasi);
     }
 }

@@ -547,10 +547,6 @@ msgstr "Bu bir Android boot, recovery ya da vendor_boot imajı değil."
 msgid "The image is incomplete."
 msgstr "İmaj eksik."
 
-#: Cekirdek/Imaj.cs:148
-msgid "The vendor_boot image is incomplete: its ramdisk ends after the end of the file."
-msgstr "vendor_boot imajı eksik: ramdisk'i dosyanın sonundan sonra bitiyor."
-
 #: Cekirdek/Imaj.cs:170
 msgid "The ramdisk of the vendor_boot image could not be unpacked: {0}"
 msgstr "vendor_boot imajının ramdisk'i açılamadı: {0}"
@@ -766,3 +762,15 @@ msgstr "Sürümler ve indirme"
 #: Arayuz/HakkindaForm.cs
 msgid "Report a problem"
 msgstr "Sorun bildir"
+
+#: Cekirdek/Imaj.cs
+msgid "The image is incomplete: its header lists more data than the file holds. Download it again."
+msgstr "İmaj eksik: başlığında yazan bölümler dosyaya sığmıyor. Yeniden indirin."
+
+#: Cekirdek/Imaj.cs
+msgid "The ramdisk of the image could not be unpacked: {0}"
+msgstr "İmajın ramdisk'i açılamadı: {0}"
+
+#: Cekirdek/Imaj.cs
+msgid "The image is incomplete or damaged: its ramdisk ends early. Download it again."
+msgstr "İmaj eksik ya da bozuk: ramdisk'i yarıda bitiyor. Yeniden indirin."

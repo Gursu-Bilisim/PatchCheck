@@ -83,7 +83,7 @@ namespace PatchCheck.Cekirdek
         /// Kural kümesinin sürümü; Ortak\KURALLAR.md'nin başındaki sayıyla aynı olmalı (test denetler). Bir dosya çiftinin
         /// hükmünü değiştirebilecek her değişiklikte ikisi birlikte artar. Android uygulaması da aynı sayıyı taşır.
         /// </summary>
-        public const int KURAL_SURUMU = 1;
+        public const int KURAL_SURUMU = 2;
 
         /// <summary>Yer tutucu yama yılı (PLATFORM_SECURITY_PATCH := 2099-12-31 ve sonrası).</summary>
         const int YER_TUTUCU_YIL = 2099;

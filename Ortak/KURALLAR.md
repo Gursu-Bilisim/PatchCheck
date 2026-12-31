@@ -1,6 +1,11 @@
 # PatchCheck kuralları
 
-Kural sürümü: 1
+Kural sürümü: 2
+
+| Sürüm | Değişen |
+|---|---|
+| 2 | Yarım ya da bozuk imaj hata sayılır ("Eksik imaj"). Uygulamalar: Windows 0.3.4 |
+| 1 | İlk sürüm. Uygulamalar: Windows 0.3.3, Android 0.1.0 |
 
 Windows ve Android uygulamalarının ortak kuralları. İki uygulama aynı dosya çiftine aynı hüküm kodunu ve
 rengi verir. Metinler ve arayüz serbesttir; kod, renk ve sıra değildir.
@@ -15,7 +20,7 @@ Kod ile bu belge çelişirse sorun `ISTEKLER.md`'ye yazılır; hangisinin doğru
 | `cihazlar.json` | Ölçüme dayanan cihaz tabloları; iki uygulamaya da olduğu gibi gömülür |
 | `sahte-ornekler/` | Küçük sahte ROM ve recovery dosyaları ile `beklenen.json`; iki uygulamada da test olarak çalışır |
 | `gercek-ornekler.json` | Gerçek ROM ve recovery adları, beklenen hüküm ve imaj özetleri |
-| `patch-check.ps1` | Başlık v0-v3 kurallarının ölçüldüğü betik; v4'ü tanımaz |
+| `patch-check.ps1` | Başlık v0-v3 kurallarının ölçüldüğü betik; v4'ü ve "Eksik imaj" denetimini bilmez |
 | `ISTEKLER.md` | Sohbetler arası istekler; GitHub'a gitmez |
 
 ## Bir kural değişince
@@ -95,6 +100,35 @@ recovery'de adı bulunmayan modüller (`-` ve `_` aynı sayılır). Her modülü
 
 Bir sembolü iki modül sunuyorsa recovery'ninki geçerlidir. Doğru CRC bilinmiyorsa ya da `vendor_dlkm` okunamadıysa modül
 uymaz sayılmaz, karşılaştırmanın eksik olduğu yazılır. İlk uyuşmayan sembolde modülün denetimi biter.
+
+## Eksik imaj
+
+Aşağıdakilerden biri olursa hüküm verilmez, `Hata` döner. ROM'un imajı için de recovery için de geçerlidir. Denetim, okunan
+değerlerden önce gelir: okunan bölümler dosyanın başında durduğu için sonu eksik bir imaj yoksa `Uyar` alabilir.
+
+1. **Bölümler dosyaya sığmıyor.** Başlıktaki her bölüm bir sayfanın başında durur, bir öncekinin sayfaya yuvarlanmış
+   boyundan sonra gelir. Boyu 0 olan atlanır. Bir bölümün başlangıcı artı boyu dosyanın boyunu aşıyorsa imaj eksiktir.
+   Sıra, parantezde boyun ofseti:
+   - `ANDROID!` v0-v2, sayfa ofset 36: çekirdek (8), ramdisk (16), second (24), Samsung DT (40, yalnız değer 4'ten
+     büyükse), recovery_dtbo (1632, v1 ve v2), DTB (1648, v2). Sayfa 0 ise bu denetim atlanır.
+   - `ANDROID!` v3 ve v4, sayfa 4096: çekirdek (8), ramdisk (12), imza (1580, v4).
+   - `VNDRBOOT`, sayfa ofset 12, ilk bölüm sayfaya yuvarlanmış başlıktan sonra: ramdisk (24), DTB (2100), v4'te parça
+     tablosu (2112) ve bootconfig (2124).
+2. **Ramdisk açılamıyor.** Tanınan sıkıştırmada çözücü hata veriyor. v3 ve v4 `ANDROID!` ramdisk'i açılmaz.
+3. **Ramdisk yarıda bitiyor.** Açılan veri cpio ile (`07070`) başlıyor ama `TRAILER!!!` kaydına ulaşılmıyor: kayıt dosyanın
+   sonunu aşıyor, sıradaki kayıt `07070` ile başlamıyor ya da veri bitiyor. v4'te her parça için ayrı bakılır. Arşiv bu
+   yüzden sonuna kadar gezilir, aranan dosyalar bulununca durulmaz.
+
+Hata sayılmayanlar: son bölümden sonraki dolgunun eksik olması (imaj onsuz da tamdır, bazı araçlar yazmaz), cpio ile
+başlamayan ramdisk (tanınmayan sıkıştırma) ve çekirdeğin açılamaması (sürümü bilinmiyor sayılır).
+
+LZ4 legacy çözücüsü sığmayan blokta durur, hata vermez. Çekirdeğin sonunda açılmış boyu yazan 4 bayt da böyle görünür, bu
+yüzden blok yürüyüşüne ayrı bir hata konmadı; yarım ramdisk'i 3. madde yakalar. Bazı gzip kitaplıkları da kesik akışta
+hata vermez (.NET), bazıları verir (Java); iki yol da `Hata`'dır.
+
+Ölçüm (31.12.2026): elde olan ROM, recovery ve yedeklerdeki birbirinden farklı 96 imajda (v0-v4, Samsung DT, gzip, LZMA, LZ4 legacy)
+bölümlerin hepsi dosyaya sığıyor, açılan ramdisk'lerin hepsi `TRAILER!!!` ile bitiyor. Denetimsiz sürüm, %20'sinde kesilen
+`OrangeFox-tucana-v2026.11.09` imajına `Uyar` veriyordu; şimdi %79'a kadar `Hata`, son bölümün bittiği yerden sonra `Uyar`.
 
 ## Dosyalardan okunanlar
 

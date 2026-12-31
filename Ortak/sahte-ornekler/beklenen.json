@@ -1,5 +1,5 @@
 {
-  "kuralSurumu": 1,
+  "kuralSurumu": 2,
   "ornekler": [
     {
       "no": "01",
@@ -408,6 +408,136 @@
       "no": "53",
       "ad": "boot bölümü olmayan payload",
       "rom": "53/payload.bin",
+      "beklenen": "Hata"
+    },
+    {
+      "no": "54",
+      "ad": "recovery ramdisk'in ortasında kesik",
+      "rom": "54/rom.zip",
+      "recovery": "54/OrangeFox-Tucana.img",
+      "beklenen": "Hata"
+    },
+    {
+      "no": "55",
+      "ad": "recovery DTB ile tam",
+      "rom": "55/rom.zip",
+      "recovery": "55/OrangeFox-Tucana.img",
+      "beklenen": "Uyar",
+      "renk": "Yesil"
+    },
+    {
+      "no": "56",
+      "ad": "recovery DTB'nin ortasında kesik",
+      "rom": "56/rom.zip",
+      "recovery": "56/OrangeFox-Tucana.img",
+      "beklenen": "Hata"
+    },
+    {
+      "no": "57",
+      "ad": "recovery'nin yalnız sondaki dolgusu eksik: tam sayılır",
+      "rom": "57/rom.zip",
+      "recovery": "57/OrangeFox-Tucana.img",
+      "beklenen": "Uyar",
+      "renk": "Yesil"
+    },
+    {
+      "no": "58",
+      "ad": "Samsung DT ile tam",
+      "rom": "58/rom.zip",
+      "recovery": "58/OrangeFox-Tucana.img",
+      "beklenen": "Uyar",
+      "renk": "Yesil"
+    },
+    {
+      "no": "59",
+      "ad": "Samsung DT'nin ortasında kesik",
+      "rom": "59/rom.zip",
+      "recovery": "59/OrangeFox-Tucana.img",
+      "beklenen": "Hata"
+    },
+    {
+      "no": "60",
+      "ad": "recovery'nin gzip akışı yarım",
+      "rom": "60/rom.zip",
+      "recovery": "60/OrangeFox-Tucana.img",
+      "beklenen": "Hata"
+    },
+    {
+      "no": "61",
+      "ad": "LZ4 legacy ramdisk",
+      "rom": "61/rom.zip",
+      "recovery": "61/OrangeFox-Tucana.img",
+      "beklenen": "Uyar",
+      "renk": "Yesil"
+    },
+    {
+      "no": "62",
+      "ad": "LZ4 legacy: son blok sığmıyor",
+      "rom": "62/rom.zip",
+      "recovery": "62/OrangeFox-Tucana.img",
+      "beklenen": "Hata"
+    },
+    {
+      "no": "63",
+      "ad": "LZ4 legacy: tam blok sınırında bitiyor",
+      "rom": "63/rom.zip",
+      "recovery": "63/OrangeFox-Tucana.img",
+      "beklenen": "Hata"
+    },
+    {
+      "no": "64",
+      "ad": "recovery'nin gzip verisi bozuk, cihaz yalnız dosya adında",
+      "rom": "64/rom.zip",
+      "recovery": "64/OrangeFox-Tucana.img",
+      "beklenen": "Hata"
+    },
+    {
+      "no": "65",
+      "ad": "vendor_boot v3 DTB ile tam",
+      "rom": "65/rom.zip",
+      "recovery": "65/recovery.img",
+      "beklenen": "Uyar",
+      "renk": "Yesil"
+    },
+    {
+      "no": "66",
+      "ad": "vendor_boot v3 DTB'nin ortasında kesik",
+      "rom": "66/rom.zip",
+      "recovery": "66/recovery.img",
+      "beklenen": "Hata"
+    },
+    {
+      "no": "67",
+      "ad": "vendor_boot v3 ramdisk'in ortasında kesik",
+      "rom": "67/rom.zip",
+      "recovery": "67/recovery.img",
+      "beklenen": "Hata"
+    },
+    {
+      "no": "68",
+      "ad": "vendor_boot v3'ün gzip akışı yarım",
+      "rom": "68/rom.zip",
+      "recovery": "68/recovery.img",
+      "beklenen": "Hata"
+    },
+    {
+      "no": "69",
+      "ad": "vendor_boot v4 bootconfig'in ortasında kesik",
+      "rom": "69/rom.zip",
+      "recovery": "69/recovery.img",
+      "beklenen": "Hata"
+    },
+    {
+      "no": "70",
+      "ad": "vendor_boot v4 modül parçası yarım",
+      "rom": "70/rom.zip",
+      "recovery": "70/recovery.img",
+      "beklenen": "Hata"
+    },
+    {
+      "no": "71",
+      "ad": "ROM'un çıplak boot.img'si çekirdekte kesik",
+      "rom": "71/boot.img",
       "beklenen": "Hata"
     }
   ]

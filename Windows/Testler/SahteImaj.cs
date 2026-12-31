@@ -51,12 +51,38 @@ namespace PatchCheck.Testler
             return m.ToArray();
         }
 
-        /// <summary>Başlık v2 (ya da Samsung --dt) boot veya recovery imajı.</summary>
-        public static byte[] BootV2(string android, string yama, byte[] ramdisk, string cekirdek = "4.14.1", string clang = "17.0.0", uint baslik = 2)
+        public static byte[] GzipYarim(byte[] d) { byte[] g = Gzip(d); return g[..(g.Length * 2 / 3)]; }
+
+        /// <summary>Arka arkaya sıkıştırılmamış LZ4 legacy blokları. Yarım: son bloğun boyu verinin sonunu aşar.</summary>
+        public static byte[] Lz4Legacy(byte[] d, int blok = 256, bool yarim = false)
         {
-            byte[] k = Encoding.ASCII.GetBytes(string.Format(BANNER, cekirdek, clang)), r = Gzip(ramdisk);
+            var m = new MemoryStream();
+            m.Write(new byte[] { 0x02, 0x21, 0x4C, 0x18 });
+            for (int p = 0; p < d.Length; p += blok)
+            {
+                int n = Math.Min(blok, d.Length - p);
+                var b = new MemoryStream();
+                b.WriteByte((byte)(n < 15 ? n << 4 : 0xF0));
+                if (n >= 15) { int k = n - 15; for (; k >= 255; k -= 255) b.WriteByte(255); b.WriteByte((byte)k); }
+                b.Write(d, p, n);
+                m.Write(BitConverter.GetBytes((uint)b.Length));
+                m.Write(b.ToArray());
+            }
+            byte[] s = m.ToArray();
+            return yarim ? s[..^40] : s;
+        }
+
+        /// <summary>
+        /// Başlık v2 (ya da 4'ten büyük başlıkla Samsung --dt; o değer DT'nin boyudur) boot veya recovery imajı.
+        /// Paket: ramdisk'in sıkıştırılmış hâli, verilmezse gzip. Dtb: v2'nin son bölümünün boyu.
+        /// </summary>
+        public static byte[] BootV2(string android, string yama, byte[] ramdisk, string cekirdek = "4.14.1", string clang = "17.0.0", uint baslik = 2, byte[] paket = null, int dtb = 0)
+        {
+            byte[] k = Encoding.ASCII.GetBytes(string.Format(BANNER, cekirdek, clang)), r = paket ?? Gzip(ramdisk);
             const int S = 4096;
-            byte[] d = new byte[S + Yuvarla(k.Length, S) + Yuvarla(r.Length, S)];
+            int son = baslik > 4 ? (int)baslik : dtb;
+            byte[] d = new byte[S + Yuvarla(k.Length, S) + Yuvarla(r.Length, S) + Yuvarla(son, S)];
+            if (baslik == 2) U32(d, 1648, (uint)dtb);
             Encoding.ASCII.GetBytes("ANDROID!").CopyTo(d, 0);
             U32(d, 8, (uint)k.Length); U32(d, 16, (uint)r.Length); U32(d, 36, S); U32(d, 40, baslik); U32(d, 44, OsSurumu(android, yama));
             k.CopyTo(d, S);
@@ -75,7 +101,7 @@ namespace PatchCheck.Testler
             return d;
         }
 
-        public static byte[] VendorBoot(string cihaz, string android, string yama, string vermagic, string clang, uint baslik = 3, string ekProp = "")
+        public static byte[] VendorBoot(string cihaz, string android, string yama, string vermagic, string clang, uint baslik = 3, string ekProp = "", Func<byte[], byte[]> paketle = null, int dtb = 0)
         {
             var l = new List<(string, string)>
             {
@@ -83,8 +109,9 @@ namespace PatchCheck.Testler
             };
             if (vermagic != null)
                 l.Add(("lib/modules/a.ko", "\0vermagic=" + vermagic + " SMP preempt\0" + (clang != null ? "Android clang version " + clang + " (r1)\0" : "")));
-            byte[] r = Gzip(Cpio(l.ToArray()));
-            byte[] d = new byte[4096 + Yuvarla(r.Length, 4096)];
+            byte[] r = (paketle ?? Gzip)(Cpio(l.ToArray()));
+            byte[] d = new byte[4096 + Yuvarla(r.Length, 4096) + Yuvarla(dtb, 4096)];
+            U32(d, 2100, (uint)dtb);
             Encoding.ASCII.GetBytes("VNDRBOOT").CopyTo(d, 0);
             U32(d, 8, baslik); U32(d, 12, 4096); U32(d, 24, (uint)r.Length); U32(d, 2096, 2112);
             r.CopyTo(d, 4096);
@@ -157,19 +184,21 @@ namespace PatchCheck.Testler
         }
 
         /// <summary>Başlık v4: platform parçası (recovery ile), dlkm parçası ve istenirse ayrı recovery parçası.</summary>
-        public static byte[] VendorBootV4(string cihaz, string android, string yama, (string Ad, byte[] Ko)[] moduller, bool recoveryParcasi = false, string ek = "")
+        public static byte[] VendorBootV4(string cihaz, string android, string yama, (string Ad, byte[] Ko)[] moduller, bool recoveryParcasi = false, string ek = "", bool yarimModul = false, int bootconfig = 0)
         {
             byte[] Paket(params (string, byte[])[] l) => Gzip(CpioHam(l));
+            byte[] ModulPaketi((string, byte[])[] l) => yarimModul ? GzipYarim(CpioHam(l)) : Paket(l);
             var prop = ("prop.default", Encoding.ASCII.GetBytes($"ro.product.system.device=generic\nro.build.version.release={android}\nro.build.version.security_patch={yama}\nro.product.vendor.device={cihaz}\n{ek}"));
             var p = new List<(byte[] Veri, uint Tur)>();
             p.Add((recoveryParcasi ? Paket(("init", new byte[4])) : Paket(prop), 1));
-            p.Add((Paket(System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Select(moduller, x => ("lib/modules/" + x.Ad, x.Ko)))), 3));
+            p.Add((ModulPaketi(System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Select(moduller, x => ("lib/modules/" + x.Ad, x.Ko)))), 3));
             if (recoveryParcasi) p.Add((Paket(prop), 2));
             int ram = 0;
             foreach (var x in p) ram += x.Veri.Length;
             const int S = 2048;
             int bas = Yuvarla(2128, S), tablo = bas + Yuvarla(ram, S) + S;
-            byte[] d = new byte[tablo + S];
+            byte[] d = new byte[tablo + S + Yuvarla(bootconfig, S)];
+            U32(d, 2124, (uint)bootconfig);
             Encoding.ASCII.GetBytes("VNDRBOOT").CopyTo(d, 0);
             U32(d, 8, 4); U32(d, 12, S); U32(d, 24, (uint)ram); U32(d, 2096, 2128); U32(d, 2100, 16);
             U32(d, 2112, (uint)p.Count * 108); U32(d, 2116, (uint)p.Count); U32(d, 2120, 108);

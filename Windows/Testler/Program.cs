@@ -49,6 +49,7 @@ namespace PatchCheck.Testler
                 CihazKurallari();
                 DosyaTanima();
                 BozukDosyalar();
+                EksikDosyalar();
                 Ceviri();
                 if (ornekKlasoru != null)
                     File.WriteAllText(Path.Combine(ornekKlasoru, "beklenen.json"), JsonSerializer.Serialize(
@@ -296,9 +297,9 @@ namespace PatchCheck.Testler
             Denetle("yer tutucu, beryllium, metadata şifrelemeli ROM", HukumKodu.YerTutucuOlculmedi,
                 HukumAl(AOnlyRom("beryllium", "17", "2026-10", FSTAB_V2_META), Rec("beryllium", "99.87", "2099-12", FSTAB_V2_META)).Kod);
             Denetle("jackpotlte (Samsung --dt başlığı)", HukumKodu.RomaBagliDegil,
-                HukumAl(AOnlyRom("jackpotlte", "15", "2026-10", FSTAB_V1), Rec("jackpotlte", "12", "2099-12", FSTAB_V1, 882688)).Kod);
-            var jp = DosyaOkuyucu.RecoveryOku(Yaz("jp.img", Rec("jackpotlte", "12", "2099-12", FSTAB_V1, 882688)), CancellationToken.None);
-            sonGirdi = new Ornek { Recovery = Rec("jackpotlte", "12", "2099-12", FSTAB_V1, 882688), RecoveryAdi = "recovery.img", Renk = "Yesil" };
+                HukumAl(AOnlyRom("jackpotlte", "15", "2026-10", FSTAB_V1), Rec("jackpotlte", "12", "2099-12", FSTAB_V1, 5000)).Kod);
+            var jp = DosyaOkuyucu.RecoveryOku(Yaz("jp.img", Rec("jackpotlte", "12", "2099-12", FSTAB_V1, 5000)), CancellationToken.None);
+            sonGirdi = new Ornek { Recovery = Rec("jackpotlte", "12", "2099-12", FSTAB_V1, 5000), RecoveryAdi = "recovery.img", Renk = "Yesil" };
             Denetle("jackpotlte, ROM seçilmeden", HukumKodu.RomaBagliDegil, HukumVerici.RomsuzVer(jp, CihazTablolari.Yukle())?.Kod);
         }
 
@@ -317,7 +318,7 @@ namespace PatchCheck.Testler
             var ciplak = HukumAl(SahteImaj.BootV2("16", "2026-10", SahteImaj.Cpio(("fstab.qcom", FSTAB_V2_META))), rec);
             Denetle("çıplak boot.img: cihaz karşılaştırılamıyor, yeşil verilmiyor", (HukumKodu.Uyar, Renk.Sari), (ciplak.Kod, ciplak.Renk));
             Denetle("tam paket: yeşil", Renk.Yesil, HukumAl(rom, rec).Renk);
-            Denetle("jackpotlte recovery, tucana ROM", HukumKodu.YazmaCihaz, HukumAl(rom, Rec("jackpotlte", "12", "2099-12", FSTAB_V1, 882688)).Kod);
+            Denetle("jackpotlte recovery, tucana ROM", HukumKodu.YazmaCihaz, HukumAl(rom, Rec("jackpotlte", "12", "2099-12", FSTAB_V1, 5000)).Kod);
         }
 
         // ------------------------------------------------------------------ dosyalar
@@ -421,6 +422,66 @@ namespace PatchCheck.Testler
             bool durdu = false;
             try { DosyaOkuyucu.RomOku(Yaz("b.bin", p), iptal.Token); } catch (OperationCanceledException) { durdu = true; }
             Denetle("iptal", true, durdu);
+        }
+
+        /// <summary>
+        /// Yarım inmiş imajlar (kural sürümü 2). Yarım dosya her bölümde ayrı denenir: okunan bölümler başta durduğu için
+        /// eskiden sonu eksik bir imaj yeşil alabiliyordu.
+        /// </summary>
+        static void EksikDosyalar()
+        {
+            Console.WriteLine("eksik imajlar: hüküm yok, hata var");
+            string yarim = Dil.M("The image is incomplete: its header lists more data than the file holds. Download it again.");
+            string arsiv = Dil.M("The image is incomplete or damaged: its ramdisk ends early. Download it again.");
+            void Hatali(string ad, string ileti, byte[] rom, byte[] rec, string recAdi = "recovery.img")
+            {
+                string h = HataAl(() =>
+                {
+                    DosyaOkuyucu.RomOku(Yaz("rom.bin", rom), CancellationToken.None);
+                    if (rec != null) DosyaOkuyucu.RecoveryOku(Yaz(recAdi, rec), CancellationToken.None);
+                });
+                if (ornekKlasoru != null) OrnekYaz(ad, "Hata", new Ornek { Rom = rom, Recovery = rec, RecoveryAdi = recAdi });
+                if (ileti == null) Denetle(ad, true, h != null); else Denetle(ad, ileti, h);
+            }
+            byte[] Kes(byte[] d, int kalan) => d.Take(kalan).ToArray();
+            const string FOX = "OrangeFox-Tucana.img";
+            var rom = AOnlyRom("tucana", "16", "2026-10", FSTAB_V2);
+            var arsivi = SahteImaj.Cpio(("prop.default", "ro.product.device=tucana\n"), ("system/etc/recovery.fstab", FSTAB_V2), ("sbin/dolgu", string.Concat(Enumerable.Range(0, 400).Select(x => x * 7919 % 10007))));
+            byte[] V2(byte[] paket = null, uint baslik = 2, int dtb = 0) => SahteImaj.BootV2("16", "2026-10", arsivi, "4.14.99", "17.0.0", baslik, paket, dtb);
+
+            // Bölümler: çekirdek 4096'da, ramdisk 8192'de başlar
+            Hatali("recovery ramdisk'in ortasında kesik", yarim, rom, Kes(V2(), 8192 + 300), FOX);
+            var dtbli = V2(dtb: 5000);
+            Denetle("recovery DTB ile tam", HukumKodu.Uyar, HukumAl(rom, dtbli, FOX).Kod);
+            Hatali("recovery DTB'nin ortasında kesik", yarim, rom, Kes(dtbli, dtbli.Length - 4096), FOX);
+            Denetle("recovery'nin yalnız sondaki dolgusu eksik: tam sayılır", HukumKodu.Uyar, HukumAl(rom, Kes(dtbli, dtbli.Length - (8192 - 5000)), FOX).Kod);
+            var dt = V2(baslik: 5000);
+            Denetle("Samsung DT ile tam", HukumKodu.Uyar, HukumAl(rom, dt, FOX).Kod);
+            Hatali("Samsung DT'nin ortasında kesik", yarim, rom, Kes(dt, dt.Length - 4096), FOX);
+
+            // Dosya tam boyda, sıkıştırılmış veri yarım
+            Hatali("recovery'nin gzip akışı yarım", arsiv, rom, V2(SahteImaj.GzipYarim(arsivi)), FOX);
+            Denetle("LZ4 legacy ramdisk", HukumKodu.Uyar, HukumAl(rom, V2(SahteImaj.Lz4Legacy(arsivi)), FOX).Kod);
+            Hatali("LZ4 legacy: son blok sığmıyor", arsiv, rom, V2(SahteImaj.Lz4Legacy(arsivi, yarim: true)), FOX);
+            Hatali("LZ4 legacy: tam blok sınırında bitiyor", arsiv, rom, V2(SahteImaj.Lz4Legacy(Kes(arsivi, 1024))), FOX);
+            var bozuk = V2();
+            for (int i = 0; i < 40; i++) bozuk[8192 + 200 + i] ^= 0xFF;
+            Hatali("recovery'nin gzip verisi bozuk, cihaz yalnız dosya adında", null, rom, bozuk, FOX);
+
+            byte[] Vb(Func<byte[], byte[]> p = null, int dtb = 0) => SahteImaj.VendorBoot("bramble", "17", "2026-10-01", CEKIRDEK, "22.0.2", ekProp: string.Concat(Enumerable.Range(0, 400).Select(x => x * 7919 % 10007)) + "\n", paketle: p, dtb: dtb);
+            var vb = Vb(dtb: 5000);
+            Denetle("vendor_boot v3 DTB ile tam", HukumKodu.Uyar, HukumAl(BrambleRom(), vb).Kod);
+            Hatali("vendor_boot v3 DTB'nin ortasında kesik", yarim, BrambleRom(), Kes(vb, vb.Length - 4096));
+            Hatali("vendor_boot v3 ramdisk'in ortasında kesik", yarim, BrambleRom(), Kes(vb, 4096 + 300));
+            Hatali("vendor_boot v3'ün gzip akışı yarım", arsiv, BrambleRom(), Vb(SahteImaj.GzipYarim));
+
+            var v4rom = SahteImaj.Zip(("META-INF/com/android/metadata", SahteImaj.Metadata("oriole", "2026-12-01", 37)), ("boot.img", SahteImaj.BootV3(null, null, GKI, "17.0.2", 4)));
+            var mod = new[] { ("pil.ko", SahteImaj.Ko("pil", GKI, new[] { ("printk", 1u) }, "gbms=7")), ("fps.ko", SahteImaj.Ko("fps", GKI, new[] { ("gbms", 7u) })) };
+            var v4 = SahteImaj.VendorBootV4("oriole", "17", "2026-12-01", mod, bootconfig: 77);
+            Hatali("vendor_boot v4 bootconfig'in ortasında kesik", yarim, v4rom, Kes(v4, v4.Length - 2048 + 40));
+            Hatali("vendor_boot v4 modül parçası yarım", arsiv, v4rom, SahteImaj.VendorBootV4("oriole", "17", "2026-12-01", mod, yarimModul: true));
+
+            Hatali("ROM'un çıplak boot.img'si çekirdekte kesik", yarim, Kes(SahteImaj.BootV3("17", "2026-10", CEKIRDEK + new string('x', 200), "22.0.2"), 4096 + 100), null);
         }
 
         static void Ceviri()
