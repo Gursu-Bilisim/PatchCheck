@@ -6,6 +6,18 @@ Checks whether a custom recovery image (OrangeFox, TWRP, LineageOS recovery) fit
 install. Choose two files; it tells you in one sentence what to do. It only reads the files and does not flash
 anything.
 
+## Download
+
+The latest versions are on the [Releases](https://github.com/Gursu-Bilisim/PatchCheck/releases) page:
+
+- **Windows:** the zip of the `windows-v…` release. Extract it and open `PatchCheck.exe`.
+  Needs the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0).
+- **Android:** the APK of the `android-v…` release. Android 8.0 or later, no root.
+
+Every file comes with its SHA-256 hash (`.sha256`).
+
+## Folders
+
 | Folder | Contents |
 |---|---|
 | [`Windows`](Windows/README.md) | Windows app (C#, .NET 10): use, build, limits |
