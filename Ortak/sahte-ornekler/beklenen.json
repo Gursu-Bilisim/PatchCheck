@@ -539,6 +539,49 @@
       "ad": "ROM'un çıplak boot.img'si çekirdekte kesik",
       "rom": "71/boot.img",
       "beklenen": "Hata"
+    },
+    {
+      "no": "72",
+      "ad": "recovery'nin gzip akışı ilk 12 baytta bitiyor",
+      "rom": "72/rom.zip",
+      "recovery": "72/OrangeFox-Tucana.img",
+      "beklenen": "Hata"
+    },
+    {
+      "no": "73",
+      "ad": "LZ4 legacy: yalnız imza ve blok boyu",
+      "rom": "73/rom.zip",
+      "recovery": "73/OrangeFox-Tucana.img",
+      "beklenen": "Hata"
+    },
+    {
+      "no": "74",
+      "ad": "LZMA başlığının ortasında bitiyor",
+      "rom": "74/rom.zip",
+      "recovery": "74/OrangeFox-Tucana.img",
+      "beklenen": "Hata"
+    },
+    {
+      "no": "75",
+      "ad": "vendor_boot v4 modül parçası ilk 12 baytta bitiyor",
+      "rom": "75/rom.zip",
+      "recovery": "75/recovery.img",
+      "beklenen": "Hata"
+    },
+    {
+      "no": "76",
+      "ad": "LZ4 frame ramdisk",
+      "rom": "76/rom.zip",
+      "recovery": "76/OrangeFox-Tucana.img",
+      "beklenen": "Uyar",
+      "renk": "Yesil"
+    },
+    {
+      "no": "77",
+      "ad": "LZ4 frame: blok ramdisk'in sonunu aşıyor",
+      "rom": "77/rom.zip",
+      "recovery": "77/OrangeFox-Tucana.img",
+      "beklenen": "Hata"
     }
   ]
 }

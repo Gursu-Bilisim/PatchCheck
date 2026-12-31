@@ -44,7 +44,7 @@ namespace PatchCheck.Testler
             return m.ToArray();
         }
 
-        static byte[] Gzip(byte[] d)
+        public static byte[] Gzip(byte[] d)
         {
             var m = new MemoryStream();
             using (var g = new GZipStream(m, CompressionLevel.Optimal, true)) g.Write(d);
@@ -70,6 +70,17 @@ namespace PatchCheck.Testler
             }
             byte[] s = m.ToArray();
             return yarim ? s[..^40] : s;
+        }
+
+        /// <summary>Sıkıştırılmamış tek bloklu LZ4 frame (blok ve içerik özeti yok).</summary>
+        public static byte[] Lz4Frame(byte[] d)
+        {
+            var m = new MemoryStream();
+            m.Write(new byte[] { 0x04, 0x22, 0x4D, 0x18, 0x60, 0x70, 0 });
+            m.Write(BitConverter.GetBytes(0x80000000u | (uint)d.Length));
+            m.Write(d);
+            m.Write(new byte[4]);
+            return m.ToArray();
         }
 
         /// <summary>
@@ -184,10 +195,10 @@ namespace PatchCheck.Testler
         }
 
         /// <summary>Başlık v4: platform parçası (recovery ile), dlkm parçası ve istenirse ayrı recovery parçası.</summary>
-        public static byte[] VendorBootV4(string cihaz, string android, string yama, (string Ad, byte[] Ko)[] moduller, bool recoveryParcasi = false, string ek = "", bool yarimModul = false, int bootconfig = 0)
+        public static byte[] VendorBootV4(string cihaz, string android, string yama, (string Ad, byte[] Ko)[] moduller, bool recoveryParcasi = false, string ek = "", Func<byte[], byte[]> modulPaketi = null, int bootconfig = 0)
         {
             byte[] Paket(params (string, byte[])[] l) => Gzip(CpioHam(l));
-            byte[] ModulPaketi((string, byte[])[] l) => yarimModul ? GzipYarim(CpioHam(l)) : Paket(l);
+            byte[] ModulPaketi((string, byte[])[] l) => (modulPaketi ?? Gzip)(CpioHam(l));
             var prop = ("prop.default", Encoding.ASCII.GetBytes($"ro.product.system.device=generic\nro.build.version.release={android}\nro.build.version.security_patch={yama}\nro.product.vendor.device={cihaz}\n{ek}"));
             var p = new List<(byte[] Veri, uint Tur)>();
             p.Add((recoveryParcasi ? Paket(("init", new byte[4])) : Paket(prop), 1));

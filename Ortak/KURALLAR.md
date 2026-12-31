@@ -4,7 +4,7 @@ Kural sürümü: 2
 
 | Sürüm | Değişen |
 |---|---|
-| 2 | Yarım ya da bozuk imaj hata sayılır ("Eksik imaj"). Uygulamalar: Windows 0.3.4 |
+| 2 | Yarım ya da bozuk imaj hata sayılır ("Eksik imaj"). Uygulamalar: Windows 0.3.4, Android 0.1.1 |
 | 1 | İlk sürüm. Uygulamalar: Windows 0.3.3, Android 0.1.0 |
 
 Windows ve Android uygulamalarının ortak kuralları. İki uygulama aynı dosya çiftine aynı hüküm kodunu ve
@@ -114,13 +114,15 @@ değerlerden önce gelir: okunan bölümler dosyanın başında durduğu için s
    - `ANDROID!` v3 ve v4, sayfa 4096: çekirdek (8), ramdisk (12), imza (1580, v4).
    - `VNDRBOOT`, sayfa ofset 12, ilk bölüm sayfaya yuvarlanmış başlıktan sonra: ramdisk (24), DTB (2100), v4'te parça
      tablosu (2112) ve bootconfig (2124).
-2. **Ramdisk açılamıyor.** Tanınan sıkıştırmada çözücü hata veriyor. v3 ve v4 `ANDROID!` ramdisk'i açılmaz.
-3. **Ramdisk yarıda bitiyor.** Açılan veri cpio ile (`07070`) başlıyor ama `TRAILER!!!` kaydına ulaşılmıyor: kayıt dosyanın
-   sonunu aşıyor, sıradaki kayıt `07070` ile başlamıyor ya da veri bitiyor. v4'te her parça için ayrı bakılır. Arşiv bu
-   yüzden sonuna kadar gezilir, aranan dosyalar bulununca durulmaz.
+2. **Ramdisk açılamıyor.** Tanınan sıkıştırmada çözücü hata veriyor. Çözücü bölümün bittiği yerden ötesini okumamalı:
+   sonraki dolguyu okursa yarım bir LZ4 bloğunu tam sanar. v3 ve v4 `ANDROID!` ramdisk'i açılmaz.
+3. **Ramdisk yarıda bitiyor.** Açılan veri 110 bayttan (bir cpio kaydının başlığı) kısaysa, sıkıştırma tanınsın tanınmasın,
+   yarımdır. Uzunsa ve cpio ile (`07070`) başlıyorsa `TRAILER!!!` kaydına ulaşılmalıdır; kayıt dosyanın sonunu aşıyorsa,
+   sıradaki kayıt `07070` ile başlamıyorsa ya da veri bitiyorsa yarımdır. v4'te her parça için ayrı bakılır. Arşiv bu yüzden
+   sonuna kadar gezilir, aranan dosyalar bulununca durulmaz.
 
-Hata sayılmayanlar: son bölümden sonraki dolgunun eksik olması (imaj onsuz da tamdır, bazı araçlar yazmaz), cpio ile
-başlamayan ramdisk (tanınmayan sıkıştırma) ve çekirdeğin açılamaması (sürümü bilinmiyor sayılır).
+Hata sayılmayanlar: son bölümden sonraki dolgunun eksik olması (imaj onsuz da tamdır, bazı araçlar yazmaz), en az
+110 bayt olup cpio ile başlamayan ramdisk (tanınmayan sıkıştırma) ve çekirdeğin açılamaması (sürümü bilinmiyor sayılır).
 
 LZ4 legacy çözücüsü sığmayan blokta durur, hata vermez. Çekirdeğin sonunda açılmış boyu yazan 4 bayt da böyle görünür, bu
 yüzden blok yürüyüşüne ayrı bir hata konmadı; yarım ramdisk'i 3. madde yakalar. Bazı gzip kitaplıkları da kesik akışta

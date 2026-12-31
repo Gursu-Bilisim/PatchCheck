@@ -479,9 +479,20 @@ namespace PatchCheck.Testler
             var mod = new[] { ("pil.ko", SahteImaj.Ko("pil", GKI, new[] { ("printk", 1u) }, "gbms=7")), ("fps.ko", SahteImaj.Ko("fps", GKI, new[] { ("gbms", 7u) })) };
             var v4 = SahteImaj.VendorBootV4("oriole", "17", "2026-12-01", mod, bootconfig: 77);
             Hatali("vendor_boot v4 bootconfig'in ortasında kesik", yarim, v4rom, Kes(v4, v4.Length - 2048 + 40));
-            Hatali("vendor_boot v4 modül parçası yarım", arsiv, v4rom, SahteImaj.VendorBootV4("oriole", "17", "2026-12-01", mod, yarimModul: true));
+            Hatali("vendor_boot v4 modül parçası yarım", arsiv, v4rom, SahteImaj.VendorBootV4("oriole", "17", "2026-12-01", mod, modulPaketi: SahteImaj.GzipYarim));
 
             Hatali("ROM'un çıplak boot.img'si çekirdekte kesik", yarim, Kes(SahteImaj.BootV3("17", "2026-10", CEKIRDEK + new string('x', 200), "22.0.2"), 4096 + 100), null);
+
+            // Akış daha başında kesik: açılan veri bir cpio kaydından kısa
+            byte[] gz = SahteImaj.Gzip(arsivi);
+            Hatali("recovery'nin gzip akışı ilk 12 baytta bitiyor", arsiv, rom, V2(Kes(gz, 12)), FOX);
+            Hatali("LZ4 legacy: yalnız imza ve blok boyu", arsiv, rom, V2(Kes(SahteImaj.Lz4Legacy(arsivi), 8)), FOX);
+            Hatali("LZMA başlığının ortasında bitiyor", arsiv, rom, V2(new byte[] { 0x5D, 0, 0, 0x80, 0, 1, 2, 3, 4, 5, 6, 7 }), FOX);
+            Hatali("vendor_boot v4 modül parçası ilk 12 baytta bitiyor", arsiv, v4rom, SahteImaj.VendorBootV4("oriole", "17", "2026-12-01", mod, modulPaketi: x => Kes(SahteImaj.Gzip(x), 12)));
+            // Gerçek arşivler sıfırla doldurulur; eksik baytların yerinde imajın dolgusu durduğu için blok tam görünür
+            var dolgulu = arsivi.Concat(new byte[512]).ToArray();
+            Denetle("LZ4 frame ramdisk", HukumKodu.Uyar, HukumAl(rom, V2(SahteImaj.Lz4Frame(dolgulu)), FOX).Kod);
+            Hatali("LZ4 frame: blok ramdisk'in sonunu aşıyor", null, rom, V2(SahteImaj.Lz4Frame(dolgulu)[..^60]), FOX);
         }
 
         static void Ceviri()

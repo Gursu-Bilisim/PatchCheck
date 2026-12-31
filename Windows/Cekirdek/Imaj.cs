@@ -130,6 +130,17 @@ namespace PatchCheck.Cekirdek
             }
         }
 
+        /// <summary>
+        /// Bölümün kopyası açılır: çözücü bütün imajı alsaydı yarım bir LZ4 bloğunda bölümün sonunu geçip dolguyu okur, veriyi
+        /// tam sanırdı. Kopyada dizinin dışına çıkıp hata verir.
+        /// </summary>
+        static byte[] Ac(byte[] d, int bas, int boyut)
+        {
+            byte[] b = new byte[boyut];
+            Buffer.BlockCopy(d, bas, b, 0, boyut);
+            return FoxUnpack3.Decompress(b, 0, boyut);
+        }
+
         static void CekirdegiOku(byte[] d, ImajBilgisi b)
         {
             long boyut = U32(d, 8);
@@ -137,7 +148,7 @@ namespace PatchCheck.Cekirdek
             if (boyut == 0 || sayfa + boyut > d.Length) return;
             try
             {
-                byte[] k = FoxUnpack3.Decompress(d, (int)sayfa, (int)boyut);
+                byte[] k = Ac(d, (int)sayfa, (int)boyut);
                 b.Cekirdek = FoxUnpack3.KernelRelease(k);
                 b.CekirdekDerleyici = FoxUnpack3.KernelCompiler(k);
             }
@@ -152,7 +163,7 @@ namespace PatchCheck.Cekirdek
             if (boyut == 0 || bas + boyut > d.Length) return;
             try
             {
-                byte[] raw = FoxUnpack3.Decompress(d, (int)bas, (int)boyut);
+                byte[] raw = Ac(d, (int)bas, (int)boyut);
                 bool prop = false, rom = false, rec = false;
                 foreach (var g in CpioGirdileri(raw))
                 {
@@ -201,7 +212,7 @@ namespace PatchCheck.Cekirdek
                 foreach (var (pBas, pBoyut, tur) in surum == 4 ? Parcalar(d, bas, boyut, sayfa) : new[] { ((int)bas, (int)boyut, 0) })
                 {
                 if (tur == 2) b.RecoveryParcasi = true;
-                byte[] raw = FoxUnpack3.Decompress(d, pBas, pBoyut);
+                byte[] raw = Ac(d, pBas, pBoyut);
                 foreach (var g in CpioGirdileri(raw))
                 {
                     if (b.Moduller != null && g.NormalDosya && ModulYolu.IsMatch(g.Ad))
@@ -273,11 +284,13 @@ namespace PatchCheck.Cekirdek
         /// <summary>
         /// Arşiv "TRAILER!!!" kaydıyla biter. Bitmiyorsa sıkıştırılmış veri yarım demektir: GZipStream kesik akışta,
         /// FoxUnpack3 de sığmayan LZ4 bloğunda hata vermez. Çağıranlar bu yüzden sonuna kadar okur, erken çıkmaz.
-        /// cpio ile başlamayan veri (tanınmayan sıkıştırma) hata değildir, boş döner.
+        /// Bir kayıt başlığından (110 bayt) kısa veri de yarımdır: akış daha başında kesilmiştir. Bundan uzun olup cpio ile
+        /// başlamayan veri (tanınmayan sıkıştırma) hata değildir, boş döner.
         /// </summary>
         static IEnumerable<CpioGirdisi> CpioGirdileri(byte[] raw)
         {
-            if (raw.Length < 5 || Encoding.ASCII.GetString(raw, 0, 5) != "07070") yield break;
+            if (raw.Length < 110) throw YarimArsiv();
+            if (Encoding.ASCII.GetString(raw, 0, 5) != "07070") yield break;
             int p = 0;
             while (p + 110 <= raw.Length)
             {
